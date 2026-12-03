@@ -1,0 +1,1826 @@
+{
+  "retrieval": {
+    "bm25": {
+      "all": {
+        "n": 30,
+        "recall@1": 0.7666666666666667,
+        "recall@3": 0.9,
+        "recall@5": 0.9333333333333333,
+        "mrr": 0.8233333333333334,
+        "ndcg@5": 0.8505927520268666
+      },
+      "by_type": {
+        "anglais": {
+          "n": 3,
+          "recall@1": 0.3333333333333333,
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "mrr": 0.4444444444444444,
+          "ndcg@5": 0.5
+        },
+        "factuel": {
+          "n": 17,
+          "recall@1": 0.8823529411764706,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.9215686274509803,
+          "ndcg@5": 0.9411764705882353
+        },
+        "identifiant": {
+          "n": 5,
+          "recall@1": 0.8,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.9,
+          "ndcg@5": 0.9261859507142916
+        },
+        "paraphrase": {
+          "n": 5,
+          "recall@1": 0.6,
+          "recall@3": 0.6,
+          "recall@5": 0.8,
+          "mrr": 0.64,
+          "ndcg@5": 0.6773705614469083
+        }
+      }
+    },
+    "dense": {
+      "all": {
+        "n": 30,
+        "recall@1": 0.8666666666666667,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.9166666666666666,
+        "ndcg@5": 0.937697658452382
+      },
+      "by_type": {
+        "anglais": {
+          "n": 3,
+          "recall@1": 0.6666666666666666,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.7777777777777778,
+          "ndcg@5": 0.8333333333333334
+        },
+        "factuel": {
+          "n": 17,
+          "recall@1": 0.9411764705882353,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.9607843137254901,
+          "ndcg@5": 0.9705882352941176
+        },
+        "identifiant": {
+          "n": 5,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        "paraphrase": {
+          "n": 5,
+          "recall@1": 0.6,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.7666666666666667,
+          "ndcg@5": 0.8261859507142916
+        }
+      }
+    },
+    "hybrid": {
+      "all": {
+        "n": 30,
+        "recall@1": 0.8,
+        "recall@3": 0.8666666666666667,
+        "recall@5": 0.9,
+        "mrr": 0.8416666666666667,
+        "ndcg@5": 0.8564178688405436
+      },
+      "by_type": {
+        "anglais": {
+          "n": 3,
+          "recall@1": 0.6666666666666666,
+          "recall@3": 0.6666666666666666,
+          "recall@5": 0.6666666666666666,
+          "mrr": 0.6666666666666666,
+          "ndcg@5": 0.6666666666666666
+        },
+        "factuel": {
+          "n": 17,
+          "recall@1": 0.8823529411764706,
+          "recall@3": 0.9411764705882353,
+          "recall@5": 1.0,
+          "mrr": 0.9264705882352942,
+          "ndcg@5": 0.9448003712732266
+        },
+        "identifiant": {
+          "n": 5,
+          "recall@1": 0.8,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.9,
+          "ndcg@5": 0.9261859507142916
+        },
+        "paraphrase": {
+          "n": 5,
+          "recall@1": 0.6,
+          "recall@3": 0.6,
+          "recall@5": 0.6,
+          "mrr": 0.6,
+          "ndcg@5": 0.6
+        }
+      }
+    }
+  },
+  "answers": {
+    "min_coverage=0.3": {
+      "answer_accuracy": 0.7333333333333333,
+      "false_refusal_rate": 0.2,
+      "grounded_but_wrong_rate": 0.06666666666666667,
+      "correct_refusal_rate": 0.9,
+      "overall_accuracy": 0.775,
+      "latency_ms_median": 1.8754090000072665,
+      "details": [
+        {
+          "id": "q01",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Un appui coupe l'alimentation des moteurs de traction en moins de 50 ms et serre les freins électromagnétiques. Le calculateur de navigation reste alimenté afin",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Arrêt d'urgence",
+            "01_securite.md > AMR-200 – Consignes de sécurité > Arrêt d'urgence"
+          ]
+        },
+        {
+          "id": "q02",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Pour réarmer, tourner le bouton dans le sens horaire, vérifier que la zone est dégagée, puis appuyer sur le bouton bleu RESET pendant 2 secondes. Le robot dispo",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Arrêt d'urgence",
+            "01_securite.md > AMR-200 – Consignes de sécurité > Arrêt d'urgence"
+          ]
+        },
+        {
+          "id": "q03",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "champ de protection : jusqu'à 0,6 m, le robot s'arrête (arrêt de catégorie 1). champ d'avertissement : jusqu'à 3,0 m, le robot ralentit à 0,5 m/s ;",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Zones de protection du scanner laser",
+            "01_securite.md > AMR-200 – Consignes de sécurité > Zones de protection du scanner laser"
+          ]
+        },
+        {
+          "id": "q04",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La vitesse maximale est de 1,5 m/s en allée dégagée et de 0,8 m/s dans les zones partagées avec des piétons. La charge utile maximale est de 200 kg, centre de g",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Vitesse et charge",
+            "01_securite.md > AMR-200 – Consignes de sécurité > Vitesse et charge"
+          ]
+        },
+        {
+          "id": "q05",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q06",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Toute intervention sous le capot exige la consignation : arrêt d'urgence enclenché, interrupteur principal sur OFF, cadenas personnel posé sur l'interrupteur.",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Équipements de protection"
+          ]
+        },
+        {
+          "id": "q07",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Le planificateur global est Smac Planner 2D ; le contrôleur local est le Regulated Pure Pursuit. La localisation utilise AMCL sur une carte 2D d'occupation, fus",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Architecture logicielle",
+            "02_navigation.md > AMR-200 – Navigation et localisation > Architecture logicielle"
+          ]
+        },
+        {
+          "id": "q08",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Une nouvelle carte se crée avec slam_toolbox en mode synchrone.",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Cartographie"
+          ]
+        },
+        {
+          "id": "q09",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "inflation_radius | 0.45 | marge autour des obstacles dans la costmap en m Augmenter inflation_radius éloigne le robot des obstacles mais peut l'empêcher de pass",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Paramètres principaux",
+            "02_navigation.md > AMR-200 – Navigation et localisation > Paramètres principaux"
+          ]
+        },
+        {
+          "id": "q10",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La carte est enregistrée dans /opt/amr/maps sous la forme d'un fichier .pgm accompagné d'un fichier .yaml. AMR-CB-12 | carte de commande moteur | 1",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Cartographie",
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Pièces de rechange"
+          ]
+        },
+        {
+          "id": "q11",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "E-214 | perte de localisation | relocaliser le robot (voir Navigation) Si la covariance de position dépasse 0,25 m² pendant plus de 5 secondes, le robot s'arrêt",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes",
+            "02_navigation.md > AMR-200 – Navigation et localisation > Perte de localisation"
+          ]
+        },
+        {
+          "id": "q12",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q13",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La batterie est garantie 3 000 cycles à 80 % de capacité résiduelle. Remplacer la batterie lorsque la capacité mesurée par le BMS passe sous 70 % de la capacité",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Durée de vie",
+            "03_batterie.md > AMR-200 – Batterie et recharge > Durée de vie"
+          ]
+        },
+        {
+          "id": "q14",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La recharge de 20 % à 80 % prend 45 minutes avec le chargeur de 3 kW ; une charge complète prend environ 1 h 40. La batterie est garantie 3 000 cycles à 80 % de",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Recharge automatique",
+            "03_batterie.md > AMR-200 – Batterie et recharge > Durée de vie"
+          ]
+        },
+        {
+          "id": "q15",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q16",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Charger uniquement entre 0 °C et 45 °C. F-450 | température batterie supérieure à 60 °C | évacuer le robot de la zone, ne pas le recharger, appeler le support",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Stockage et températures",
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes"
+          ]
+        },
+        {
+          "id": "q17",
+          "type": "paraphrase",
+          "status": "grounded",
+          "answer": "Charger uniquement entre 0 °C et 45 °C. AMR-BT-48 | batterie 48 V 105 Ah | 0 (délai 6 semaines)",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Stockage et températures",
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Pièces de rechange"
+          ]
+        },
+        {
+          "id": "q18",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Contrôler l'usure des bandes de roulement des roues motrices : remplacer la roue si l'épaisseur restante est inférieure à 3 mm. AMR-WH-160 | roue motrice 160 mm",
+          "citations": [
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Maintenance mensuelle",
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Pièces de rechange"
+          ]
+        },
+        {
+          "id": "q19",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Vérifier le serrage des vis de fixation des roues au couple de 25 N·m.",
+          "citations": [
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Maintenance mensuelle"
+          ]
+        },
+        {
+          "id": "q20",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "vérifier l'usure des freins électromagnétiques et mesurer la distance d'arrêt à 1,5 m/s, qui doit rester inférieure à 0,9 m ;",
+          "citations": [
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Maintenance annuelle"
+          ]
+        },
+        {
+          "id": "q21",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "AMR-CB-12 | carte de commande moteur | 1 F-402 | défaut de la carte de commande moteur | consigner le robot et remplacer la carte AMR-CB-12",
+          "citations": [
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Pièces de rechange",
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes"
+          ]
+        },
+        {
+          "id": "q22",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "F-450 | température batterie supérieure à 60 °C | évacuer le robot de la zone, ne pas le recharger, appeler le support",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes"
+          ]
+        },
+        {
+          "id": "q23",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La lettre indique la gravité : W pour un avertissement (le robot continue), E pour une erreur (le robot s'arrête et attend une action), F pour un défaut critiqu",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Lire un code"
+          ]
+        },
+        {
+          "id": "q24",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "Le support technique est joignable 24 h/24 ; joindre au ticket l'archive des journaux générée par la commande amr-logs --last 2h.",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Escalade"
+          ]
+        },
+        {
+          "id": "q25",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Chaque requête porte un jeton dans l'en-tête Authorization: Bearer. Les jetons expirent au bout de 12 heures et se renouvellent par POST /api/v1/auth/refresh.",
+          "citations": [
+            "06_api_flotte.md > AMR-200 – API du superviseur de flotte > Authentification",
+            "06_api_flotte.md > AMR-200 – API du superviseur de flotte > Authentification"
+          ]
+        },
+        {
+          "id": "q26",
+          "type": "paraphrase",
+          "status": "grounded",
+          "answer": "Pour être notifié sans interroger l'API, enregistrer un webhook avec POST /api/v1/webhooks ; le superviseur envoie alors un événement à chaque changement de sta",
+          "citations": [
+            "06_api_flotte.md > AMR-200 – API du superviseur de flotte > Suivre une mission"
+          ]
+        },
+        {
+          "id": "q27",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q28",
+          "type": "anglais",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q29",
+          "type": "anglais",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q30",
+          "type": "anglais",
+          "status": "grounded",
+          "answer": "L'API accepte au plus 20 requêtes par seconde et par jeton ; au-delà, elle répond avec le code HTTP 429.",
+          "citations": [
+            "06_api_flotte.md > AMR-200 – API du superviseur de flotte > Limites"
+          ]
+        },
+        {
+          "id": "u01",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u02",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u03",
+          "type": "hors corpus",
+          "status": "grounded",
+          "answer": "La batterie est garantie 3 000 cycles à 80 % de capacité résiduelle. Remplacer la batterie lorsque la capacité mesurée par le BMS passe sous 70 % de la capacité",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Durée de vie",
+            "03_batterie.md > AMR-200 – Batterie et recharge > Durée de vie"
+          ]
+        },
+        {
+          "id": "u04",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u05",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u06",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u07",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u08",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u09",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u10",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        }
+      ]
+    },
+    "min_coverage=0.4": {
+      "answer_accuracy": 0.6666666666666666,
+      "false_refusal_rate": 0.3,
+      "grounded_but_wrong_rate": 0.03333333333333333,
+      "correct_refusal_rate": 0.9,
+      "overall_accuracy": 0.725,
+      "latency_ms_median": 1.8373690000146325,
+      "details": [
+        {
+          "id": "q01",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Un appui coupe l'alimentation des moteurs de traction en moins de 50 ms et serre les freins électromagnétiques.",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Arrêt d'urgence"
+          ]
+        },
+        {
+          "id": "q02",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Pour réarmer, tourner le bouton dans le sens horaire, vérifier que la zone est dégagée, puis appuyer sur le bouton bleu RESET pendant 2 secondes. Le robot dispo",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Arrêt d'urgence",
+            "01_securite.md > AMR-200 – Consignes de sécurité > Arrêt d'urgence"
+          ]
+        },
+        {
+          "id": "q03",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "champ de protection : jusqu'à 0,6 m, le robot s'arrête (arrêt de catégorie 1). champ d'avertissement : jusqu'à 3,0 m, le robot ralentit à 0,5 m/s ;",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Zones de protection du scanner laser",
+            "01_securite.md > AMR-200 – Consignes de sécurité > Zones de protection du scanner laser"
+          ]
+        },
+        {
+          "id": "q04",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La vitesse maximale est de 1,5 m/s en allée dégagée et de 0,8 m/s dans les zones partagées avec des piétons.",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Vitesse et charge"
+          ]
+        },
+        {
+          "id": "q05",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q06",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Toute intervention sous le capot exige la consignation : arrêt d'urgence enclenché, interrupteur principal sur OFF, cadenas personnel posé sur l'interrupteur.",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Équipements de protection"
+          ]
+        },
+        {
+          "id": "q07",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Le planificateur global est Smac Planner 2D ; le contrôleur local est le Regulated Pure Pursuit. La localisation utilise AMCL sur une carte 2D d'occupation, fus",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Architecture logicielle",
+            "02_navigation.md > AMR-200 – Navigation et localisation > Architecture logicielle"
+          ]
+        },
+        {
+          "id": "q08",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Une nouvelle carte se crée avec slam_toolbox en mode synchrone.",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Cartographie"
+          ]
+        },
+        {
+          "id": "q09",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "inflation_radius | 0.45 | marge autour des obstacles dans la costmap en m Augmenter inflation_radius éloigne le robot des obstacles mais peut l'empêcher de pass",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Paramètres principaux",
+            "02_navigation.md > AMR-200 – Navigation et localisation > Paramètres principaux"
+          ]
+        },
+        {
+          "id": "q10",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La carte est enregistrée dans /opt/amr/maps sous la forme d'un fichier .pgm accompagné d'un fichier .yaml.",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Cartographie"
+          ]
+        },
+        {
+          "id": "q11",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "E-214 | perte de localisation | relocaliser le robot (voir Navigation) Si la covariance de position dépasse 0,25 m² pendant plus de 5 secondes, le robot s'arrêt",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes",
+            "02_navigation.md > AMR-200 – Navigation et localisation > Perte de localisation"
+          ]
+        },
+        {
+          "id": "q12",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q13",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La batterie est garantie 3 000 cycles à 80 % de capacité résiduelle. Remplacer la batterie lorsque la capacité mesurée par le BMS passe sous 70 % de la capacité",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Durée de vie",
+            "03_batterie.md > AMR-200 – Batterie et recharge > Durée de vie"
+          ]
+        },
+        {
+          "id": "q14",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La recharge de 20 % à 80 % prend 45 minutes avec le chargeur de 3 kW ; une charge complète prend environ 1 h 40.",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Recharge automatique"
+          ]
+        },
+        {
+          "id": "q15",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q16",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Charger uniquement entre 0 °C et 45 °C. F-450 | température batterie supérieure à 60 °C | évacuer le robot de la zone, ne pas le recharger, appeler le support",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Stockage et températures",
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes"
+          ]
+        },
+        {
+          "id": "q17",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q18",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Contrôler l'usure des bandes de roulement des roues motrices : remplacer la roue si l'épaisseur restante est inférieure à 3 mm. AMR-WH-160 | roue motrice 160 mm",
+          "citations": [
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Maintenance mensuelle",
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Pièces de rechange"
+          ]
+        },
+        {
+          "id": "q19",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Vérifier le serrage des vis de fixation des roues au couple de 25 N·m.",
+          "citations": [
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Maintenance mensuelle"
+          ]
+        },
+        {
+          "id": "q20",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q21",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "AMR-CB-12 | carte de commande moteur | 1 F-402 | défaut de la carte de commande moteur | consigner le robot et remplacer la carte AMR-CB-12",
+          "citations": [
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Pièces de rechange",
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes"
+          ]
+        },
+        {
+          "id": "q22",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "F-450 | température batterie supérieure à 60 °C | évacuer le robot de la zone, ne pas le recharger, appeler le support",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes"
+          ]
+        },
+        {
+          "id": "q23",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La lettre indique la gravité : W pour un avertissement (le robot continue), E pour une erreur (le robot s'arrête et attend une action), F pour un défaut critiqu",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Lire un code"
+          ]
+        },
+        {
+          "id": "q24",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "Le support technique est joignable 24 h/24 ; joindre au ticket l'archive des journaux générée par la commande amr-logs --last 2h.",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Escalade"
+          ]
+        },
+        {
+          "id": "q25",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q26",
+          "type": "paraphrase",
+          "status": "grounded",
+          "answer": "Pour être notifié sans interroger l'API, enregistrer un webhook avec POST /api/v1/webhooks ; le superviseur envoie alors un événement à chaque changement de sta",
+          "citations": [
+            "06_api_flotte.md > AMR-200 – API du superviseur de flotte > Suivre une mission"
+          ]
+        },
+        {
+          "id": "q27",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q28",
+          "type": "anglais",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q29",
+          "type": "anglais",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q30",
+          "type": "anglais",
+          "status": "grounded",
+          "answer": "L'API accepte au plus 20 requêtes par seconde et par jeton ; au-delà, elle répond avec le code HTTP 429.",
+          "citations": [
+            "06_api_flotte.md > AMR-200 – API du superviseur de flotte > Limites"
+          ]
+        },
+        {
+          "id": "u01",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u02",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u03",
+          "type": "hors corpus",
+          "status": "grounded",
+          "answer": "La batterie est garantie 3 000 cycles à 80 % de capacité résiduelle.",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Durée de vie"
+          ]
+        },
+        {
+          "id": "u04",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u05",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u06",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u07",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u08",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u09",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u10",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        }
+      ]
+    },
+    "min_coverage=0.5": {
+      "answer_accuracy": 0.6,
+      "false_refusal_rate": 0.36666666666666664,
+      "grounded_but_wrong_rate": 0.03333333333333333,
+      "correct_refusal_rate": 0.9,
+      "overall_accuracy": 0.675,
+      "latency_ms_median": 1.8641265000098883,
+      "details": [
+        {
+          "id": "q01",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Un appui coupe l'alimentation des moteurs de traction en moins de 50 ms et serre les freins électromagnétiques.",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Arrêt d'urgence"
+          ]
+        },
+        {
+          "id": "q02",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Pour réarmer, tourner le bouton dans le sens horaire, vérifier que la zone est dégagée, puis appuyer sur le bouton bleu RESET pendant 2 secondes. Le robot dispo",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Arrêt d'urgence",
+            "01_securite.md > AMR-200 – Consignes de sécurité > Arrêt d'urgence"
+          ]
+        },
+        {
+          "id": "q03",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "champ de protection : jusqu'à 0,6 m, le robot s'arrête (arrêt de catégorie 1). champ d'avertissement : jusqu'à 3,0 m, le robot ralentit à 0,5 m/s ;",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Zones de protection du scanner laser",
+            "01_securite.md > AMR-200 – Consignes de sécurité > Zones de protection du scanner laser"
+          ]
+        },
+        {
+          "id": "q04",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La vitesse maximale est de 1,5 m/s en allée dégagée et de 0,8 m/s dans les zones partagées avec des piétons.",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Vitesse et charge"
+          ]
+        },
+        {
+          "id": "q05",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q06",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Toute intervention sous le capot exige la consignation : arrêt d'urgence enclenché, interrupteur principal sur OFF, cadenas personnel posé sur l'interrupteur.",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Équipements de protection"
+          ]
+        },
+        {
+          "id": "q07",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Le planificateur global est Smac Planner 2D ; le contrôleur local est le Regulated Pure Pursuit.",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Architecture logicielle"
+          ]
+        },
+        {
+          "id": "q08",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Une nouvelle carte se crée avec slam_toolbox en mode synchrone.",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Cartographie"
+          ]
+        },
+        {
+          "id": "q09",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "inflation_radius | 0.45 | marge autour des obstacles dans la costmap en m Augmenter inflation_radius éloigne le robot des obstacles mais peut l'empêcher de pass",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Paramètres principaux",
+            "02_navigation.md > AMR-200 – Navigation et localisation > Paramètres principaux"
+          ]
+        },
+        {
+          "id": "q10",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La carte est enregistrée dans /opt/amr/maps sous la forme d'un fichier .pgm accompagné d'un fichier .yaml.",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Cartographie"
+          ]
+        },
+        {
+          "id": "q11",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "E-214 | perte de localisation | relocaliser le robot (voir Navigation) Si la covariance de position dépasse 0,25 m² pendant plus de 5 secondes, le robot s'arrêt",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes",
+            "02_navigation.md > AMR-200 – Navigation et localisation > Perte de localisation"
+          ]
+        },
+        {
+          "id": "q12",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q13",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La batterie est garantie 3 000 cycles à 80 % de capacité résiduelle. Remplacer la batterie lorsque la capacité mesurée par le BMS passe sous 70 % de la capacité",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Durée de vie",
+            "03_batterie.md > AMR-200 – Batterie et recharge > Durée de vie"
+          ]
+        },
+        {
+          "id": "q14",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La recharge de 20 % à 80 % prend 45 minutes avec le chargeur de 3 kW ; une charge complète prend environ 1 h 40.",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Recharge automatique"
+          ]
+        },
+        {
+          "id": "q15",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q16",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q17",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q18",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Contrôler l'usure des bandes de roulement des roues motrices : remplacer la roue si l'épaisseur restante est inférieure à 3 mm.",
+          "citations": [
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Maintenance mensuelle"
+          ]
+        },
+        {
+          "id": "q19",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Vérifier le serrage des vis de fixation des roues au couple de 25 N·m.",
+          "citations": [
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Maintenance mensuelle"
+          ]
+        },
+        {
+          "id": "q20",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q21",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "AMR-CB-12 | carte de commande moteur | 1 F-402 | défaut de la carte de commande moteur | consigner le robot et remplacer la carte AMR-CB-12",
+          "citations": [
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Pièces de rechange",
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes"
+          ]
+        },
+        {
+          "id": "q22",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "F-450 | température batterie supérieure à 60 °C | évacuer le robot de la zone, ne pas le recharger, appeler le support",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes"
+          ]
+        },
+        {
+          "id": "q23",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La lettre indique la gravité : W pour un avertissement (le robot continue), E pour une erreur (le robot s'arrête et attend une action), F pour un défaut critiqu",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Lire un code"
+          ]
+        },
+        {
+          "id": "q24",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "Le support technique est joignable 24 h/24 ; joindre au ticket l'archive des journaux générée par la commande amr-logs --last 2h.",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Escalade"
+          ]
+        },
+        {
+          "id": "q25",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q26",
+          "type": "paraphrase",
+          "status": "grounded",
+          "answer": "Pour être notifié sans interroger l'API, enregistrer un webhook avec POST /api/v1/webhooks ; le superviseur envoie alors un événement à chaque changement de sta",
+          "citations": [
+            "06_api_flotte.md > AMR-200 – API du superviseur de flotte > Suivre une mission"
+          ]
+        },
+        {
+          "id": "q27",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q28",
+          "type": "anglais",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q29",
+          "type": "anglais",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q30",
+          "type": "anglais",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u01",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u02",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u03",
+          "type": "hors corpus",
+          "status": "grounded",
+          "answer": "La batterie est garantie 3 000 cycles à 80 % de capacité résiduelle.",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Durée de vie"
+          ]
+        },
+        {
+          "id": "u04",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u05",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u06",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u07",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u08",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u09",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u10",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        }
+      ]
+    },
+    "min_coverage=0.6": {
+      "answer_accuracy": 0.5666666666666667,
+      "false_refusal_rate": 0.4,
+      "grounded_but_wrong_rate": 0.03333333333333333,
+      "correct_refusal_rate": 0.9,
+      "overall_accuracy": 0.65,
+      "latency_ms_median": 1.8290664999938144,
+      "details": [
+        {
+          "id": "q01",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Un appui coupe l'alimentation des moteurs de traction en moins de 50 ms et serre les freins électromagnétiques.",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Arrêt d'urgence"
+          ]
+        },
+        {
+          "id": "q02",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Pour réarmer, tourner le bouton dans le sens horaire, vérifier que la zone est dégagée, puis appuyer sur le bouton bleu RESET pendant 2 secondes.",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Arrêt d'urgence"
+          ]
+        },
+        {
+          "id": "q03",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "champ de protection : jusqu'à 0,6 m, le robot s'arrête (arrêt de catégorie 1). champ d'avertissement : jusqu'à 3,0 m, le robot ralentit à 0,5 m/s ;",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Zones de protection du scanner laser",
+            "01_securite.md > AMR-200 – Consignes de sécurité > Zones de protection du scanner laser"
+          ]
+        },
+        {
+          "id": "q04",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La vitesse maximale est de 1,5 m/s en allée dégagée et de 0,8 m/s dans les zones partagées avec des piétons.",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Vitesse et charge"
+          ]
+        },
+        {
+          "id": "q05",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q06",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Toute intervention sous le capot exige la consignation : arrêt d'urgence enclenché, interrupteur principal sur OFF, cadenas personnel posé sur l'interrupteur.",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Équipements de protection"
+          ]
+        },
+        {
+          "id": "q07",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Le planificateur global est Smac Planner 2D ; le contrôleur local est le Regulated Pure Pursuit.",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Architecture logicielle"
+          ]
+        },
+        {
+          "id": "q08",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Une nouvelle carte se crée avec slam_toolbox en mode synchrone.",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Cartographie"
+          ]
+        },
+        {
+          "id": "q09",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "inflation_radius | 0.45 | marge autour des obstacles dans la costmap en m Augmenter inflation_radius éloigne le robot des obstacles mais peut l'empêcher de pass",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Paramètres principaux",
+            "02_navigation.md > AMR-200 – Navigation et localisation > Paramètres principaux"
+          ]
+        },
+        {
+          "id": "q10",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La carte est enregistrée dans /opt/amr/maps sous la forme d'un fichier .pgm accompagné d'un fichier .yaml.",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Cartographie"
+          ]
+        },
+        {
+          "id": "q11",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "E-214 | perte de localisation | relocaliser le robot (voir Navigation) Si la covariance de position dépasse 0,25 m² pendant plus de 5 secondes, le robot s'arrêt",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes",
+            "02_navigation.md > AMR-200 – Navigation et localisation > Perte de localisation"
+          ]
+        },
+        {
+          "id": "q12",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q13",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La batterie est garantie 3 000 cycles à 80 % de capacité résiduelle. Remplacer la batterie lorsque la capacité mesurée par le BMS passe sous 70 % de la capacité",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Durée de vie",
+            "03_batterie.md > AMR-200 – Batterie et recharge > Durée de vie"
+          ]
+        },
+        {
+          "id": "q14",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q15",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q16",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q17",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q18",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Contrôler l'usure des bandes de roulement des roues motrices : remplacer la roue si l'épaisseur restante est inférieure à 3 mm.",
+          "citations": [
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Maintenance mensuelle"
+          ]
+        },
+        {
+          "id": "q19",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Vérifier le serrage des vis de fixation des roues au couple de 25 N·m.",
+          "citations": [
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Maintenance mensuelle"
+          ]
+        },
+        {
+          "id": "q20",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q21",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "AMR-CB-12 | carte de commande moteur | 1 F-402 | défaut de la carte de commande moteur | consigner le robot et remplacer la carte AMR-CB-12",
+          "citations": [
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Pièces de rechange",
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes"
+          ]
+        },
+        {
+          "id": "q22",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "F-450 | température batterie supérieure à 60 °C | évacuer le robot de la zone, ne pas le recharger, appeler le support",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes"
+          ]
+        },
+        {
+          "id": "q23",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La lettre indique la gravité : W pour un avertissement (le robot continue), E pour une erreur (le robot s'arrête et attend une action), F pour un défaut critiqu",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Lire un code"
+          ]
+        },
+        {
+          "id": "q24",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "Le support technique est joignable 24 h/24 ; joindre au ticket l'archive des journaux générée par la commande amr-logs --last 2h.",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Escalade"
+          ]
+        },
+        {
+          "id": "q25",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q26",
+          "type": "paraphrase",
+          "status": "grounded",
+          "answer": "Pour être notifié sans interroger l'API, enregistrer un webhook avec POST /api/v1/webhooks ; le superviseur envoie alors un événement à chaque changement de sta",
+          "citations": [
+            "06_api_flotte.md > AMR-200 – API du superviseur de flotte > Suivre une mission"
+          ]
+        },
+        {
+          "id": "q27",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q28",
+          "type": "anglais",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q29",
+          "type": "anglais",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q30",
+          "type": "anglais",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u01",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u02",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u03",
+          "type": "hors corpus",
+          "status": "grounded",
+          "answer": "La batterie est garantie 3 000 cycles à 80 % de capacité résiduelle.",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Durée de vie"
+          ]
+        },
+        {
+          "id": "u04",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u05",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u06",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u07",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u08",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u09",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u10",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        }
+      ]
+    },
+    "min_coverage=0.7": {
+      "answer_accuracy": 0.4,
+      "false_refusal_rate": 0.5666666666666667,
+      "grounded_but_wrong_rate": 0.03333333333333333,
+      "correct_refusal_rate": 0.9,
+      "overall_accuracy": 0.525,
+      "latency_ms_median": 1.901835499978688,
+      "details": [
+        {
+          "id": "q01",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Un appui coupe l'alimentation des moteurs de traction en moins de 50 ms et serre les freins électromagnétiques.",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Arrêt d'urgence"
+          ]
+        },
+        {
+          "id": "q02",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Pour réarmer, tourner le bouton dans le sens horaire, vérifier que la zone est dégagée, puis appuyer sur le bouton bleu RESET pendant 2 secondes.",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Arrêt d'urgence"
+          ]
+        },
+        {
+          "id": "q03",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "champ de protection : jusqu'à 0,6 m, le robot s'arrête (arrêt de catégorie 1).",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Zones de protection du scanner laser"
+          ]
+        },
+        {
+          "id": "q04",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La vitesse maximale est de 1,5 m/s en allée dégagée et de 0,8 m/s dans les zones partagées avec des piétons.",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Vitesse et charge"
+          ]
+        },
+        {
+          "id": "q05",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q06",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q07",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Le planificateur global est Smac Planner 2D ; le contrôleur local est le Regulated Pure Pursuit.",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Architecture logicielle"
+          ]
+        },
+        {
+          "id": "q08",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Une nouvelle carte se crée avec slam_toolbox en mode synchrone.",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Cartographie"
+          ]
+        },
+        {
+          "id": "q09",
+          "type": "identifiant",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q10",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La carte est enregistrée dans /opt/amr/maps sous la forme d'un fichier .pgm accompagné d'un fichier .yaml.",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Cartographie"
+          ]
+        },
+        {
+          "id": "q11",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "E-214 | perte de localisation | relocaliser le robot (voir Navigation) Si la covariance de position dépasse 0,25 m² pendant plus de 5 secondes, le robot s'arrêt",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes",
+            "02_navigation.md > AMR-200 – Navigation et localisation > Perte de localisation"
+          ]
+        },
+        {
+          "id": "q12",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q13",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La batterie est garantie 3 000 cycles à 80 % de capacité résiduelle. Remplacer la batterie lorsque la capacité mesurée par le BMS passe sous 70 % de la capacité",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Durée de vie",
+            "03_batterie.md > AMR-200 – Batterie et recharge > Durée de vie"
+          ]
+        },
+        {
+          "id": "q14",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q15",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q16",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q17",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q18",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q19",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Vérifier le serrage des vis de fixation des roues au couple de 25 N·m.",
+          "citations": [
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Maintenance mensuelle"
+          ]
+        },
+        {
+          "id": "q20",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q21",
+          "type": "identifiant",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q22",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "F-450 | température batterie supérieure à 60 °C | évacuer le robot de la zone, ne pas le recharger, appeler le support",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes"
+          ]
+        },
+        {
+          "id": "q23",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q24",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "Le support technique est joignable 24 h/24 ; joindre au ticket l'archive des journaux générée par la commande amr-logs --last 2h.",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Escalade"
+          ]
+        },
+        {
+          "id": "q25",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q26",
+          "type": "paraphrase",
+          "status": "grounded",
+          "answer": "Pour être notifié sans interroger l'API, enregistrer un webhook avec POST /api/v1/webhooks ; le superviseur envoie alors un événement à chaque changement de sta",
+          "citations": [
+            "06_api_flotte.md > AMR-200 – API du superviseur de flotte > Suivre une mission"
+          ]
+        },
+        {
+          "id": "q27",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q28",
+          "type": "anglais",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q29",
+          "type": "anglais",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q30",
+          "type": "anglais",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u01",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u02",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u03",
+          "type": "hors corpus",
+          "status": "grounded",
+          "answer": "La batterie est garantie 3 000 cycles à 80 % de capacité résiduelle.",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Durée de vie"
+          ]
+        },
+        {
+          "id": "u04",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u05",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u06",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u07",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u08",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u09",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u10",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        }
+      ]
+    }
+  }
+}

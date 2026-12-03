@@ -1,0 +1,14 @@
+# Default configuration: runs fully offline, no GPU, no model download.
+corpus: data/demo_corpus
+chunking:
+  max_words: 220
+  overlap: 40
+retrieval:
+  mode: dense        # bm25 | dense | hybrid  (best on the demo set with the offline embedder; see README)
+  top_k: 5
+  rrf_k: 60
+embedder:
+  kind: hashing      # offline TF-IDF on character n-grams
+llm:
+  kind: extractive   # offline, deterministic, abstains below min_coverage
+  min_coverage: 0.4

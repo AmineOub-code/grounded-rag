@@ -1,0 +1,17 @@
+# Full setup: multilingual dense embeddings + a local open-source LLM behind an OpenAI-compatible server.
+# 1) pip install -e ".[dense]"
+# 2) start a server, e.g.  vllm serve Qwen/Qwen2.5-7B-Instruct --port 8000
+#    or Ollama:            ollama pull qwen2.5:7b   (base_url: http://localhost:11434/v1, model: qwen2.5:7b)
+# 3) grounded-rag -c configs/local-llm.yaml eval --compare --out reports/eval_local_llm.md
+corpus: data/demo_corpus
+retrieval:
+  mode: hybrid
+  top_k: 5
+embedder:
+  kind: sentence-transformers
+  model: intfloat/multilingual-e5-small
+llm:
+  kind: openai
+  base_url: http://localhost:8000/v1
+  model: Qwen/Qwen2.5-7B-Instruct
+  temperature: 0.0

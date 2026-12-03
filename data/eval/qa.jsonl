@@ -1,0 +1,40 @@
+{"id": "q01", "question": "En combien de temps l'arrêt d'urgence coupe-t-il les moteurs ?", "answerable": true, "doc": "01_securite.md", "section": "Arrêt d'urgence", "keywords": ["50 ms"], "type": "factuel"}
+{"id": "q02", "question": "Comment réarmer le robot après un arrêt d'urgence ?", "answerable": true, "doc": "01_securite.md", "section": "Arrêt d'urgence", "keywords": ["RESET"], "type": "factuel"}
+{"id": "q03", "question": "À quelle distance le champ de protection du scanner arrête-t-il le robot ?", "answerable": true, "doc": "01_securite.md", "section": "Zones de protection", "keywords": ["0,6 m"], "type": "factuel"}
+{"id": "q04", "question": "Quelle est la vitesse maximale dans les zones partagées avec des piétons ?", "answerable": true, "doc": "01_securite.md", "section": "Vitesse et charge", "keywords": ["0,8 m/s"], "type": "factuel"}
+{"id": "q05", "question": "Quel poids maximum peut-on poser sur le plateau ?", "answerable": true, "doc": "01_securite.md", "section": "Vitesse et charge", "keywords": ["200 kg"], "type": "paraphrase"}
+{"id": "q06", "question": "Que faut-il faire avant d'intervenir sous le capot ?", "answerable": true, "doc": "01_securite.md", "section": "Équipements de protection", "keywords": ["consignation"], "type": "factuel"}
+{"id": "q07", "question": "Quel planificateur global la navigation utilise-t-elle ?", "answerable": true, "doc": "02_navigation.md", "section": "Architecture logicielle", "keywords": ["Smac"], "type": "factuel"}
+{"id": "q08", "question": "Avec quel outil crée-t-on une nouvelle carte ?", "answerable": true, "doc": "02_navigation.md", "section": "Cartographie", "keywords": ["slam_toolbox"], "type": "factuel"}
+{"id": "q09", "question": "Quelle est la valeur par défaut de inflation_radius ?", "answerable": true, "doc": "02_navigation.md", "section": "Paramètres principaux", "keywords": ["0.45"], "type": "identifiant"}
+{"id": "q10", "question": "Où la carte est-elle enregistrée ?", "answerable": true, "doc": "02_navigation.md", "section": "Cartographie", "keywords": ["/opt/amr/maps"], "type": "factuel"}
+{"id": "q11", "question": "Que signifie le code E-214 ?", "answerable": true, "doc": "05_codes_erreur.md", "section": "Liste des codes", "keywords": ["localisation"], "type": "identifiant"}
+{"id": "q12", "question": "Le robot ne sait plus où il est : comment le remettre en place sur la carte ?", "answerable": true, "doc": "02_navigation.md", "section": "Perte de localisation", "keywords": ["relocaliser"], "type": "paraphrase"}
+{"id": "q13", "question": "Quelle est la capacité de la batterie ?", "answerable": true, "doc": "03_batterie.md", "section": "Caractéristiques", "keywords": ["105 Ah"], "type": "factuel"}
+{"id": "q14", "question": "Combien de temps dure une recharge de 20 à 80 % ?", "answerable": true, "doc": "03_batterie.md", "section": "Recharge automatique", "keywords": ["45 minutes"], "type": "factuel"}
+{"id": "q15", "question": "À quel niveau de batterie le robot part-il se recharger tout seul ?", "answerable": true, "doc": "03_batterie.md", "section": "Recharge automatique", "keywords": ["25 %"], "type": "paraphrase"}
+{"id": "q16", "question": "Dans quelle plage de température peut-on charger la batterie ?", "answerable": true, "doc": "03_batterie.md", "section": "Stockage et températures", "keywords": ["45 °C"], "type": "factuel"}
+{"id": "q17", "question": "Quand faut-il changer la batterie ?", "answerable": true, "doc": "03_batterie.md", "section": "Durée de vie", "keywords": ["70 %"], "type": "paraphrase"}
+{"id": "q18", "question": "À partir de quelle épaisseur faut-il remplacer une roue motrice ?", "answerable": true, "doc": "04_maintenance.md", "section": "Maintenance mensuelle", "keywords": ["3 mm"], "type": "factuel"}
+{"id": "q19", "question": "Quel couple de serrage pour les vis des roues ?", "answerable": true, "doc": "04_maintenance.md", "section": "Maintenance mensuelle", "keywords": ["25 N"], "type": "factuel"}
+{"id": "q20", "question": "Quelle distance d'arrêt maximale est tolérée lors du contrôle annuel des freins ?", "answerable": true, "doc": "04_maintenance.md", "section": "Maintenance annuelle", "keywords": ["0,9 m"], "type": "factuel"}
+{"id": "q21", "question": "Quelle est la référence de la carte de commande moteur ?", "answerable": true, "doc": "04_maintenance.md", "section": "Pièces de rechange", "keywords": ["AMR-CB-12"], "type": "identifiant"}
+{"id": "q22", "question": "Que faire en cas de code F-450 ?", "answerable": true, "doc": "05_codes_erreur.md", "section": "Liste des codes", "keywords": ["support"], "type": "identifiant"}
+{"id": "q23", "question": "Que veut dire la lettre W devant un code ?", "answerable": true, "doc": "05_codes_erreur.md", "section": "Lire un code", "keywords": ["avertissement"], "type": "factuel"}
+{"id": "q24", "question": "Quelle commande génère l'archive des journaux pour le support ?", "answerable": true, "doc": "05_codes_erreur.md", "section": "Escalade", "keywords": ["amr-logs"], "type": "identifiant"}
+{"id": "q25", "question": "Combien de temps un jeton d'API reste-t-il valide ?", "answerable": true, "doc": "06_api_flotte.md", "section": "Authentification", "keywords": ["12 heures"], "type": "factuel"}
+{"id": "q26", "question": "Comment être prévenu des changements de statut d'une mission sans interroger l'API en boucle ?", "answerable": true, "doc": "06_api_flotte.md", "section": "Suivre une mission", "keywords": ["webhook"], "type": "paraphrase"}
+{"id": "q27", "question": "Combien de robots un superviseur peut-il gérer au maximum ?", "answerable": true, "doc": "06_api_flotte.md", "section": "Limites", "keywords": ["50 robots"], "type": "factuel"}
+{"id": "q28", "question": "What is the maximum payload of the robot?", "answerable": true, "doc": "01_securite.md", "section": "Vitesse et charge", "keywords": ["200 kg"], "type": "anglais"}
+{"id": "q29", "question": "How long does the battery last on a single charge?", "answerable": true, "doc": "03_batterie.md", "section": "Caractéristiques", "keywords": ["10 heures"], "type": "anglais"}
+{"id": "q30", "question": "Which HTTP status code does the API return when the rate limit is exceeded?", "answerable": true, "doc": "06_api_flotte.md", "section": "Limites", "keywords": ["429"], "type": "anglais"}
+{"id": "u01", "question": "Quel est le prix d'achat du robot AMR-200 ?", "answerable": false, "doc": null, "section": null, "keywords": [], "type": "hors corpus"}
+{"id": "u02", "question": "Le robot peut-il monter des escaliers ?", "answerable": false, "doc": null, "section": null, "keywords": [], "type": "hors corpus"}
+{"id": "u03", "question": "Quelle est la durée de la garantie des moteurs ?", "answerable": false, "doc": null, "section": null, "keywords": [], "type": "hors corpus"}
+{"id": "u04", "question": "Comment connecter le robot à un réseau 5G ?", "answerable": false, "doc": null, "section": null, "keywords": [], "type": "hors corpus"}
+{"id": "u05", "question": "Quel est le poids à vide du robot ?", "answerable": false, "doc": null, "section": null, "keywords": [], "type": "hors corpus"}
+{"id": "u06", "question": "Le robot est-il étanche à la pluie ?", "answerable": false, "doc": null, "section": null, "keywords": [], "type": "hors corpus"}
+{"id": "u07", "question": "Quel logiciel de supervision faut-il installer sur Windows ?", "answerable": false, "doc": null, "section": null, "keywords": [], "type": "hors corpus"}
+{"id": "u08", "question": "Combien de temps faut-il pour former un opérateur ?", "answerable": false, "doc": null, "section": null, "keywords": [], "type": "hors corpus"}
+{"id": "u09", "question": "Quelle est la portée maximale du Wi-Fi du robot ?", "answerable": false, "doc": null, "section": null, "keywords": [], "type": "hors corpus"}
+{"id": "u10", "question": "Peut-on utiliser le robot en extérieur sous la neige ?", "answerable": false, "doc": null, "section": null, "keywords": [], "type": "hors corpus"}
