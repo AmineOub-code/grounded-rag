@@ -1,0 +1,872 @@
+{
+  "retrieval": {
+    "dense": {
+      "all": {
+        "n": 30,
+        "recall@1": 0.8666666666666667,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.9166666666666666,
+        "ndcg@5": 0.937697658452382
+      },
+      "by_type": {
+        "anglais": {
+          "n": 3,
+          "recall@1": 0.6666666666666666,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.7777777777777778,
+          "ndcg@5": 0.8333333333333334
+        },
+        "factuel": {
+          "n": 17,
+          "recall@1": 0.9411764705882353,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.9607843137254901,
+          "ndcg@5": 0.9705882352941176
+        },
+        "identifiant": {
+          "n": 5,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        "paraphrase": {
+          "n": 5,
+          "recall@1": 0.6,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.7666666666666667,
+          "ndcg@5": 0.8261859507142916
+        }
+      }
+    }
+  },
+  "answers": {
+    "extractive-baseline": {
+      "answer_accuracy": 0.6666666666666666,
+      "false_refusal_rate": 0.3,
+      "grounded_but_wrong_rate": 0.03333333333333333,
+      "correct_refusal_rate": 0.9,
+      "overall_accuracy": 0.725,
+      "latency_ms_median": 1.3495240000338526,
+      "details": [
+        {
+          "id": "q01",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Un appui coupe l'alimentation des moteurs de traction en moins de 50 ms et serre les freins électromagnétiques.",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Arrêt d'urgence"
+          ]
+        },
+        {
+          "id": "q02",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Pour réarmer, tourner le bouton dans le sens horaire, vérifier que la zone est dégagée, puis appuyer sur le bouton bleu RESET pendant 2 secondes. Le robot dispo",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Arrêt d'urgence",
+            "01_securite.md > AMR-200 – Consignes de sécurité > Arrêt d'urgence"
+          ]
+        },
+        {
+          "id": "q03",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "champ de protection : jusqu'à 0,6 m, le robot s'arrête (arrêt de catégorie 1). champ d'avertissement : jusqu'à 3,0 m, le robot ralentit à 0,5 m/s ;",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Zones de protection du scanner laser",
+            "01_securite.md > AMR-200 – Consignes de sécurité > Zones de protection du scanner laser"
+          ]
+        },
+        {
+          "id": "q04",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La vitesse maximale est de 1,5 m/s en allée dégagée et de 0,8 m/s dans les zones partagées avec des piétons.",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Vitesse et charge"
+          ]
+        },
+        {
+          "id": "q05",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q06",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Toute intervention sous le capot exige la consignation : arrêt d'urgence enclenché, interrupteur principal sur OFF, cadenas personnel posé sur l'interrupteur.",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Équipements de protection"
+          ]
+        },
+        {
+          "id": "q07",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Le planificateur global est Smac Planner 2D ; le contrôleur local est le Regulated Pure Pursuit. La localisation utilise AMCL sur une carte 2D d'occupation, fus",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Architecture logicielle",
+            "02_navigation.md > AMR-200 – Navigation et localisation > Architecture logicielle"
+          ]
+        },
+        {
+          "id": "q08",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Une nouvelle carte se crée avec slam_toolbox en mode synchrone.",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Cartographie"
+          ]
+        },
+        {
+          "id": "q09",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "inflation_radius | 0.45 | marge autour des obstacles dans la costmap en m Augmenter inflation_radius éloigne le robot des obstacles mais peut l'empêcher de pass",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Paramètres principaux",
+            "02_navigation.md > AMR-200 – Navigation et localisation > Paramètres principaux"
+          ]
+        },
+        {
+          "id": "q10",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La carte est enregistrée dans /opt/amr/maps sous la forme d'un fichier .pgm accompagné d'un fichier .yaml.",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Cartographie"
+          ]
+        },
+        {
+          "id": "q11",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "E-214 | perte de localisation | relocaliser le robot (voir Navigation) Si la covariance de position dépasse 0,25 m² pendant plus de 5 secondes, le robot s'arrêt",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes",
+            "02_navigation.md > AMR-200 – Navigation et localisation > Perte de localisation"
+          ]
+        },
+        {
+          "id": "q12",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q13",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La batterie est garantie 3 000 cycles à 80 % de capacité résiduelle. Remplacer la batterie lorsque la capacité mesurée par le BMS passe sous 70 % de la capacité",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Durée de vie",
+            "03_batterie.md > AMR-200 – Batterie et recharge > Durée de vie"
+          ]
+        },
+        {
+          "id": "q14",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La recharge de 20 % à 80 % prend 45 minutes avec le chargeur de 3 kW ; une charge complète prend environ 1 h 40.",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Recharge automatique"
+          ]
+        },
+        {
+          "id": "q15",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q16",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Charger uniquement entre 0 °C et 45 °C. F-450 | température batterie supérieure à 60 °C | évacuer le robot de la zone, ne pas le recharger, appeler le support",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Stockage et températures",
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes"
+          ]
+        },
+        {
+          "id": "q17",
+          "type": "paraphrase",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q18",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Contrôler l'usure des bandes de roulement des roues motrices : remplacer la roue si l'épaisseur restante est inférieure à 3 mm. AMR-WH-160 | roue motrice 160 mm",
+          "citations": [
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Maintenance mensuelle",
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Pièces de rechange"
+          ]
+        },
+        {
+          "id": "q19",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Vérifier le serrage des vis de fixation des roues au couple de 25 N·m.",
+          "citations": [
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Maintenance mensuelle"
+          ]
+        },
+        {
+          "id": "q20",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q21",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "AMR-CB-12 | carte de commande moteur | 1 F-402 | défaut de la carte de commande moteur | consigner le robot et remplacer la carte AMR-CB-12",
+          "citations": [
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Pièces de rechange",
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes"
+          ]
+        },
+        {
+          "id": "q22",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "F-450 | température batterie supérieure à 60 °C | évacuer le robot de la zone, ne pas le recharger, appeler le support",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes"
+          ]
+        },
+        {
+          "id": "q23",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La lettre indique la gravité : W pour un avertissement (le robot continue), E pour une erreur (le robot s'arrête et attend une action), F pour un défaut critiqu",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Lire un code"
+          ]
+        },
+        {
+          "id": "q24",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "Le support technique est joignable 24 h/24 ; joindre au ticket l'archive des journaux générée par la commande amr-logs --last 2h.",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Escalade"
+          ]
+        },
+        {
+          "id": "q25",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q26",
+          "type": "paraphrase",
+          "status": "grounded",
+          "answer": "Pour être notifié sans interroger l'API, enregistrer un webhook avec POST /api/v1/webhooks ; le superviseur envoie alors un événement à chaque changement de sta",
+          "citations": [
+            "06_api_flotte.md > AMR-200 – API du superviseur de flotte > Suivre une mission"
+          ]
+        },
+        {
+          "id": "q27",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q28",
+          "type": "anglais",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q29",
+          "type": "anglais",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "q30",
+          "type": "anglais",
+          "status": "grounded",
+          "answer": "L'API accepte au plus 20 requêtes par seconde et par jeton ; au-delà, elle répond avec le code HTTP 429.",
+          "citations": [
+            "06_api_flotte.md > AMR-200 – API du superviseur de flotte > Limites"
+          ]
+        },
+        {
+          "id": "u01",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u02",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u03",
+          "type": "hors corpus",
+          "status": "grounded",
+          "answer": "La batterie est garantie 3 000 cycles à 80 % de capacité résiduelle.",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Durée de vie"
+          ]
+        },
+        {
+          "id": "u04",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u05",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u06",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u07",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u08",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u09",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        },
+        {
+          "id": "u10",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "The documentation provided does not answer this question.",
+          "citations": []
+        }
+      ]
+    }
+  },
+  "ragas": {
+    "n_answerable": 30,
+    "n_unanswerable": 10,
+    "context_precision": 0.9166666666666665,
+    "context_recall": 1.0,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.34223328395844055,
+    "answer_correctness": 0.6666666666666666,
+    "answer_f1": 0.12108000060941237,
+    "false_refusal_rate": 0.3,
+    "refusal_accuracy": 0.9,
+    "latency_ms_p50": 1.4804775000811787,
+    "latency_ms_p95": 1.6370742499645983,
+    "tokens_in": 21720,
+    "tokens_out": 1072,
+    "judge": "deterministic",
+    "rows": [
+      {
+        "id": "q01",
+        "type": "factuel",
+        "status": "grounded",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.18101791539618906,
+        "correct": true,
+        "answer_f1": 0.3076923076923077,
+        "refused": false
+      },
+      {
+        "id": "q02",
+        "type": "factuel",
+        "status": "grounded",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.26823719956263314,
+        "correct": true,
+        "answer_f1": 0.08333333333333333,
+        "refused": false
+      },
+      {
+        "id": "q03",
+        "type": "factuel",
+        "status": "grounded",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.280560276063335,
+        "correct": true,
+        "answer_f1": 0.0,
+        "refused": false
+      },
+      {
+        "id": "q04",
+        "type": "factuel",
+        "status": "grounded",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.7399433981740985,
+        "correct": true,
+        "answer_f1": 0.0,
+        "refused": false
+      },
+      {
+        "id": "q05",
+        "type": "paraphrase",
+        "status": "refused",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "correct": false,
+        "answer_f1": 0.0,
+        "refused": true
+      },
+      {
+        "id": "q06",
+        "type": "factuel",
+        "status": "grounded",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.1929944059434905,
+        "correct": true,
+        "answer_f1": 0.11764705882352941,
+        "refused": false
+      },
+      {
+        "id": "q07",
+        "type": "factuel",
+        "status": "grounded",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.29628444409732524,
+        "correct": true,
+        "answer_f1": 0.07142857142857142,
+        "refused": false
+      },
+      {
+        "id": "q08",
+        "type": "factuel",
+        "status": "grounded",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.3122987871880074,
+        "correct": true,
+        "answer_f1": 0.5454545454545454,
+        "refused": false
+      },
+      {
+        "id": "q09",
+        "type": "identifiant",
+        "status": "grounded",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.43423263003928414,
+        "correct": true,
+        "answer_f1": 0.18181818181818182,
+        "refused": false
+      },
+      {
+        "id": "q10",
+        "type": "factuel",
+        "status": "grounded",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.30337890261948214,
+        "correct": true,
+        "answer_f1": 0.4,
+        "refused": false
+      },
+      {
+        "id": "q11",
+        "type": "identifiant",
+        "status": "grounded",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.24027438212331137,
+        "correct": true,
+        "answer_f1": 0.0909090909090909,
+        "refused": false
+      },
+      {
+        "id": "q12",
+        "type": "paraphrase",
+        "status": "refused",
+        "answerable": true,
+        "context_precision": 0.5,
+        "context_recall": 1.0,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "correct": false,
+        "answer_f1": 0.0,
+        "refused": true
+      },
+      {
+        "id": "q13",
+        "type": "factuel",
+        "status": "grounded",
+        "answerable": true,
+        "context_precision": 0.3333333333333333,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.5778873357023864,
+        "correct": false,
+        "answer_f1": 0.0,
+        "refused": false
+      },
+      {
+        "id": "q14",
+        "type": "factuel",
+        "status": "grounded",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.25174156777383916,
+        "correct": true,
+        "answer_f1": 0.2666666666666667,
+        "refused": false
+      },
+      {
+        "id": "q15",
+        "type": "paraphrase",
+        "status": "refused",
+        "answerable": true,
+        "context_precision": 0.3333333333333333,
+        "context_recall": 1.0,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "correct": false,
+        "answer_f1": 0.0,
+        "refused": true
+      },
+      {
+        "id": "q16",
+        "type": "factuel",
+        "status": "grounded",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.32920253701980484,
+        "correct": true,
+        "answer_f1": 0.11764705882352941,
+        "refused": false
+      },
+      {
+        "id": "q17",
+        "type": "paraphrase",
+        "status": "refused",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "correct": false,
+        "answer_f1": 0.0,
+        "refused": true
+      },
+      {
+        "id": "q18",
+        "type": "factuel",
+        "status": "grounded",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.38299207917910194,
+        "correct": true,
+        "answer_f1": 0.09523809523809523,
+        "refused": false
+      },
+      {
+        "id": "q19",
+        "type": "factuel",
+        "status": "grounded",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.617523264071083,
+        "correct": true,
+        "answer_f1": 0.25,
+        "refused": false
+      },
+      {
+        "id": "q20",
+        "type": "factuel",
+        "status": "refused",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "correct": false,
+        "answer_f1": 0.0,
+        "refused": true
+      },
+      {
+        "id": "q21",
+        "type": "identifiant",
+        "status": "grounded",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.4517464898944617,
+        "correct": true,
+        "answer_f1": 0.32,
+        "refused": false
+      },
+      {
+        "id": "q22",
+        "type": "identifiant",
+        "status": "grounded",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.19325736095716275,
+        "correct": true,
+        "answer_f1": 0.15384615384615385,
+        "refused": false
+      },
+      {
+        "id": "q23",
+        "type": "factuel",
+        "status": "grounded",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.14338973358107682,
+        "correct": true,
+        "answer_f1": 0.11764705882352941,
+        "refused": false
+      },
+      {
+        "id": "q24",
+        "type": "identifiant",
+        "status": "grounded",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.52755816490034,
+        "correct": true,
+        "answer_f1": 0.23529411764705882,
+        "refused": false
+      },
+      {
+        "id": "q25",
+        "type": "factuel",
+        "status": "refused",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "correct": false,
+        "answer_f1": 0.0,
+        "refused": true
+      },
+      {
+        "id": "q26",
+        "type": "paraphrase",
+        "status": "grounded",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.36252978512223283,
+        "correct": true,
+        "answer_f1": 0.1111111111111111,
+        "refused": false
+      },
+      {
+        "id": "q27",
+        "type": "factuel",
+        "status": "refused",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "correct": false,
+        "answer_f1": 0.0,
+        "refused": true
+      },
+      {
+        "id": "q28",
+        "type": "anglais",
+        "status": "refused",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "correct": false,
+        "answer_f1": 0.0,
+        "refused": true
+      },
+      {
+        "id": "q29",
+        "type": "anglais",
+        "status": "refused",
+        "answerable": true,
+        "context_precision": 0.3333333333333333,
+        "context_recall": 1.0,
+        "faithfulness": null,
+        "answer_relevancy": null,
+        "correct": false,
+        "answer_f1": 0.0,
+        "refused": true
+      },
+      {
+        "id": "q30",
+        "type": "anglais",
+        "status": "grounded",
+        "answerable": true,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.09984830371860685,
+        "correct": true,
+        "answer_f1": 0.16666666666666669,
+        "refused": false
+      },
+      {
+        "id": "u01",
+        "type": "hors corpus",
+        "status": "refused",
+        "answerable": false,
+        "correct_refusal": true
+      },
+      {
+        "id": "u02",
+        "type": "hors corpus",
+        "status": "refused",
+        "answerable": false,
+        "correct_refusal": true
+      },
+      {
+        "id": "u03",
+        "type": "hors corpus",
+        "status": "grounded",
+        "answerable": false,
+        "correct_refusal": false
+      },
+      {
+        "id": "u04",
+        "type": "hors corpus",
+        "status": "refused",
+        "answerable": false,
+        "correct_refusal": true
+      },
+      {
+        "id": "u05",
+        "type": "hors corpus",
+        "status": "refused",
+        "answerable": false,
+        "correct_refusal": true
+      },
+      {
+        "id": "u06",
+        "type": "hors corpus",
+        "status": "refused",
+        "answerable": false,
+        "correct_refusal": true
+      },
+      {
+        "id": "u07",
+        "type": "hors corpus",
+        "status": "refused",
+        "answerable": false,
+        "correct_refusal": true
+      },
+      {
+        "id": "u08",
+        "type": "hors corpus",
+        "status": "refused",
+        "answerable": false,
+        "correct_refusal": true
+      },
+      {
+        "id": "u09",
+        "type": "hors corpus",
+        "status": "refused",
+        "answerable": false,
+        "correct_refusal": true
+      },
+      {
+        "id": "u10",
+        "type": "hors corpus",
+        "status": "refused",
+        "answerable": false,
+        "correct_refusal": true
+      }
+    ]
+  }
+}

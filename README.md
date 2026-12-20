@@ -6,10 +6,13 @@
 
 In industry, a wrong answer from a documentation assistant is worse than no answer: a technician who reads "brake distance < 2 m" instead of "< 0.9 m" makes a bad decision. This project treats RAG as an engineering problem:
 
-1. **Retrieve** with BM25 (written from scratch) + embeddings, fused with Reciprocal Rank Fusion.
-2. **Generate** with any local open-source LLM (vLLM, Ollama) under a **JSON schema**: `{answerable, answer, citations[{source, quote}]}`.
-3. **Verify** every citation: the quote must be found in the passage it points to, and **every number it contains must be in that passage**. If not, the model gets one corrective retry, then the system abstains.
-4. **Measure** retrieval (Recall@k, MRR, nDCG), answer accuracy, and the ability to refuse questions the documentation does not cover.
+1. **Chunk** with the document's structure: heading-aware sections, sliding windows or parent-child chunks; YAML front matter becomes metadata you can **filter** on.
+2. **Understand the query**: normalisation, metadata-filter extraction (rules, LLM or your own plugin), optional LLM **rewriting**, **multi-query** expansion and **HyDE**.
+3. **Retrieve** with BM25 (written from scratch) + embeddings (offline n-grams, multilingual e5, or an API), fused with **RRF** or a **weighted** sum, optionally diversified with **MMR**; then **rerank** with a cross-encoder.
+4. **Generate** with any OpenAI-compatible LLM (vLLM, Ollama, **Mistral** preset) under a **JSON schema**: `{answerable, answer, citations[{source, quote}]}`, streaming included.
+5. **Verify** every citation (the quote must be in its passage, numbers included) **and every claim** of the answer (claim-level faithfulness: lexical, NLI or LLM judge). If not, one corrective retry, then the system abstains.
+6. **Measure** everything: retrieval (Recall@k, MRR, nDCG), RAGAS-style end-to-end metrics (context precision/recall, faithfulness, answer relevancy/correctness, refusals, latency, tokens and cost), and an **ablation** runner that changes one component at a time.
+7. **Observe**: every answer can carry a per-stage trace (timings, retrieved passages and scores, token counts), in the CLI (`--trace`) and the API (`"trace": true`).
 
 ```text
 $ grounded-rag ask "Comment réarmer le robot après un arrêt d'urgence ?"
@@ -30,14 +33,22 @@ $ grounded-rag ask "Quel est le prix du robot ?"
 
 ```mermaid
 flowchart LR
-    A[PDF / Markdown] --> B[Structure-aware chunking<br/>heading path + page kept]
-    B --> C[BM25<br/>from scratch]
-    B --> D[Embeddings<br/>offline n-grams / e5 / API]
-    Q[Question] --> C & D
-    C & D --> E[Reciprocal Rank Fusion<br/>top-k passages]
-    E --> F[LLM, JSON schema<br/>vLLM / Ollama / extractive]
-    F --> G{Every quote found<br/>in its passage?}
-    G -- yes --> H[✔ Grounded answer<br/>+ citations]
+    subgraph Indexing
+      A[PDF / Markdown<br/>+ YAML front matter] --> B[Chunking<br/>markdown · sliding · parent-child<br/>metadata kept]
+      B --> C[BM25<br/>from scratch]
+      B --> D[Embeddings<br/>n-grams · e5 · API<br/>on-disk cache]
+    end
+    subgraph Query
+      Q[Question] --> N[Normalise +<br/>filter extraction]
+      N --> W[Rewrite · multi-query · HyDE<br/>optional LLM]
+    end
+    W --> C & D
+    C & D --> E[Fusion RRF / weighted<br/>+ metadata filters + MMR]
+    E --> K[Cross-encoder rerank<br/>top-N → top-k]
+    K --> P[Parent expansion]
+    P --> F[LLM, JSON schema<br/>Mistral · vLLM · Ollama · extractive]
+    F --> G{Quotes in their passage?<br/>Every claim supported?}
+    G -- yes --> H[✔ Grounded answer<br/>+ citations + trace]
     G -- no --> R[1 corrective retry] --> G2{verified?}
     G2 -- yes --> H
     G2 -- no --> I[⚠ Abstain]
@@ -49,12 +60,24 @@ flowchart LR
 ```bash
 git clone https://github.com/AmineOub-code/grounded-rag && cd grounded-rag
 pip install -e ".[dev]"
-grounded-rag ask "Que signifie le code E-214 ?"
-grounded-rag eval --compare --out reports/my_eval.md
+grounded-rag ask "Que signifie le code E-214 ?" --trace          # answer + per-stage timings and scores
+grounded-rag search "réarmer après un arrêt d'urgence" --mmr 0.7  # passages the LLM would receive
+grounded-rag ask "Recharge de la batterie ?" --filter doc=03_batterie.md
+grounded-rag eval --compare --ragas --out reports/my_eval.md   # retrieval + RAGAS-style metrics
+grounded-rag ablate --out reports/my_ablation.md               # one component changed at a time
 pytest -q
 ```
 
-Use your own documents: `grounded-rag --corpus path/to/your/pdfs ask "..."`.
+Use your own documents: `grounded-rag --corpus path/to/your/pdfs ask "..."`. Any config value can be overridden from the command line: `--set retrieval.mode=bm25 --set chunking.strategy=parent_child`.
+
+### With Mistral
+
+```bash
+export MISTRAL_API_KEY=...            # read from the environment only, never written in a file or a log
+grounded-rag -c configs/mistral.yaml ask "Comment réarmer le robot ?" --stream --trace
+grounded-rag -c configs/mistral.yaml eval --ragas --judge --out reports/eval_mistral.md
+grounded-rag -c configs/full.yaml ask "Que faire si le robot affiche E-214 ?"   # e5 + reranker + multi-query + Mistral
+```
 
 ### With a local LLM and dense multilingual embeddings
 
@@ -62,7 +85,7 @@ Use your own documents: `grounded-rag --corpus path/to/your/pdfs ask "..."`.
 pip install -e ".[dense,api]"
 vllm serve Qwen/Qwen2.5-7B-Instruct --port 8000        # or: ollama pull qwen2.5:7b
 grounded-rag -c configs/local-llm.yaml ask "Que faire en cas de code F-450 ?"
-grounded-rag -c configs/local-llm.yaml serve            # POST /ask, POST /search, GET /health
+grounded-rag -c configs/local-llm.yaml serve            # POST /ask, /ask/stream (SSE), /search, GET /health
 ```
 
 Or everything in containers (GPU required for vLLM): `docker compose up`.
@@ -97,7 +120,87 @@ Median latency of the offline pipeline: about 2 ms per question on CPU (retrieva
   - *"Quel poids maximum peut-on poser sur le plateau ?"*: the manual says "charge utile", not "poids". Retrieval finds the right passage, but the extractive generator refuses. A dense model and an LLM are needed for paraphrases.
   - English questions over French documents are found by retrieval but not answered by the extractive generator: cross-lingual answering is a job for the LLM.
 
-The extractive generator cannot hallucinate (it only copies sentences), which makes it a strict lower bound and a deterministic engine for CI. The LLM configuration is meant to fix the paraphrase and cross-lingual failures. Its numbers are not reported here because they have not been measured yet: run `grounded-rag -c configs/local-llm.yaml eval --out reports/eval_local_llm.md` to get them.
+The extractive generator cannot hallucinate (it only copies sentences), which makes it a strict lower bound and a deterministic engine for CI. The LLM configuration is meant to fix the paraphrase and cross-lingual failures. Its numbers are not reported here because they have not been measured yet: run `grounded-rag -c configs/mistral.yaml eval --ragas --out reports/eval_mistral.md` to get them.
+
+### End-to-end metrics (RAGAS-style) and ablation
+
+Default offline configuration (`reports/eval_offline_ragas.md`), deterministic judge:
+
+| Context precision | Context recall | Faithfulness | Answer relevancy | Answer correctness | Refusal accuracy | Latency p50 / p95 |
+|---|---|---|---|---|---|---|
+| 91.7 % | 100 % | 100 % | 34.2 % | 66.7 % | 90 % | ~2 ms |
+
+Ablation on the same 40 questions (`reports/ablation_offline.md`, `grounded-rag ablate`), one component changed at a time:
+
+| Configuration | Recall@1 | Recall@5 | MRR | Context precision | Correct answers | Correct refusals |
+|---|---|---|---|---|---|---|
+| BM25 | 77 % | 93 % | 0.823 | 82 % | 67 % | 90 % |
+| Dense (char n-grams, default) | **87 %** | **100 %** | **0.917** | **92 %** | 67 % | 90 % |
+| Hybrid RRF | 80 % | 90 % | 0.842 | 84 % | 67 % | 90 % |
+| Hybrid weighted (α = 0.5) | 87 % | 97 % | 0.888 | 89 % | 67 % | 90 % |
+| Hybrid + MMR (λ = 0.7) | 80 % | 90 % | 0.850 | 85 % | 67 % | 90 % |
+| Sliding windows (no structure) | 83 % | 100 % | 0.907 | 89 % | **17 %** | 90 % |
+| Parent-child chunks | 77 % | 97 % | 0.850 | 85 % | 67 % | 90 % |
+| e5-small dense / hybrid, + cross-encoder reranker | non mesuré ici (modèle non téléchargeable dans cet environnement) | | | | | |
+| Query rewriting, multi-query, HyDE, Mistral generation | non mesuré ici (clé MISTRAL_API_KEY absente ou API injoignable) | | | | | |
+
+What it shows:
+- **Weighted fusion beats RRF here** (MRR 0.888 vs 0.842): RRF gives BM25's weaker ranking the same vote as the better dense ranking, a weighted sum lets the stronger signal dominate. Neither beats dense alone on this small corpus.
+- **Structure matters for answers more than for retrieval.** 220-word sliding windows still *find* the right area (they span several sections), but the extractive answers collapse from 67 % to 17 %: without headings in the chunk, the sentence that answers loses the context that makes it match the question.
+- **Faithfulness is 100 % by construction** for the extractive generator (it copies sentences); the metric exists for LLM generators, where it is the one to watch.
+- **Answer relevancy is a proxy** here (cosine in the offline n-gram space), useful to compare configurations, not as an absolute score; `--judge` replaces it with an LLM grade.
+- Rows that need a model download or an API key are marked "non mesuré ici" rather than estimated. The CI job `models` measures the e5 / reranker rows on GitHub, where Hugging Face is reachable.
+
+## What matters in a RAG (ce qu'il faut savoir sur un RAG)
+
+| Stage | Technique | When it helps | Cost / risk | Here |
+|---|---|---|---|---|
+| Chunking | Heading-aware chunks with the heading path in the text | Structured docs (manuals, reports): the title carries the vocabulary | Long sections need windows | `strategy: markdown` |
+| | Sliding windows with overlap | Unstructured text (transcripts, OCR) | Mixes topics, loses context | `strategy: sliding` |
+| | Parent-child | Precise matching on small chunks, but the LLM needs the full section | Bigger prompts | `strategy: parent_child` |
+| | Metadata + filters | Questions scoped to a product, a date, a team… | A wrong filter hides the answer (auto filters fall back to no filter) | front matter, `--filter`, `query.filters` |
+| Query | Rewriting | Conversational or vague questions | One LLM call, may drift | `query.rewrite` |
+| | Multi-query + RRF | Vocabulary mismatch between user and corpus | N LLM calls + N searches | `query.multi_query` |
+| | HyDE | Short questions vs long passages in dense search | Invented passage: used only to search, never as evidence | `query.hyde` |
+| Retrieval | BM25 | Identifiers, codes, names, numbers | Misses paraphrases | `mode: bm25` |
+| | Dense embeddings (e5 with `query:`/`passage:` prefixes) | Paraphrases, other languages | Model + index; weak on exact codes | `mode: dense` |
+| | Hybrid RRF / weighted | Mixed questions | RRF needs no calibration; weighted needs tuning | `fusion` |
+| | MMR | Near-duplicate chunks crowd the top-k | Can drop a relevant duplicate | `mmr_lambda` |
+| Reranking | Cross-encoder on the top-N | Precision@1 when the right passage is in the pool | One model pass per pair | `rerank.kind: cross-encoder` |
+| Generation | JSON schema + verbatim quotes | Machine-checkable answers | Needs a model that follows schemas | `llm` |
+| Verification | Citation check (numbers included) | Catches invented quotes | — | always on |
+| | Claim-level faithfulness | Catches facts added *around* true quotes | Lexical: strict on paraphrases; NLI/LLM: slower | `generation.faithfulness` |
+| | Abstention | Out-of-scope questions | False refusals: a dial, not a bug | `min_coverage`, retry → abstain |
+| Evaluation | Retrieval metrics | Is the answer in what the LLM sees? | Needs labelled questions | `eval --compare` |
+| | RAGAS-style metrics | End-to-end quality and failure modes | LLM judges are noisy: keep deterministic fallbacks | `eval --ragas [--judge]` |
+| | Ablation | Proves which component earns its cost | Same set used to tune → optimistic | `ablate` |
+| Ops | Traces, token counts, cost | Debugging and budgeting | — | `--trace`, `"trace": true`, `pricing` |
+
+## Configuration reference
+
+All keys are optional; `config.yaml` lists them with comments. Defaults run offline.
+
+| Section | Keys |
+|---|---|
+| `chunking` | `strategy` (markdown, sliding, parent_child), `max_words`, `overlap`, `parent_max_words`, `child_words`, `child_overlap` |
+| `retrieval` | `mode` (bm25, dense, hybrid), `top_k`, `fusion` (rrf, weighted), `rrf_k`, `alpha`, `mmr_lambda`, `candidates` |
+| `embedder` | `kind` (hashing, sentence-transformers, openai, mistral), `model`, `query_prefix`, `passage_prefix`, `cache_dir`, `base_url`, `api_key_env` |
+| `rerank` | `kind` (none, cross-encoder, llm), `model`, `top_n` |
+| `query` | `rewrite`, `multi_query`, `hyde`, `filters` (`{kind: rules, rules: [...]}`, `{kind: llm, fields: {...}}`, `{kind: "pkg.module:callable"}`), `llm` |
+| `llm` | `kind` (extractive, openai, mistral), `model`, `base_url`, `api_key_env`, `temperature`, `response_format` (json_schema, json_object, none), `stream`, `system_prompt`, `min_coverage` (extractive) |
+| `generation` | `max_retries`, `faithfulness` (`{kind: off/lexical/llm/nli, min_overlap, model, threshold}`), `scope` (cited, retrieved), `judge` |
+| `pricing` | `input_per_m`, `output_per_m`, `currency` (cost estimate in reports) |
+
+Python API:
+
+```python
+from grounded_rag import RAGPipeline, load_config
+
+rag = RAGPipeline(load_config("config.yaml"))
+ans = rag.ask("Que signifie le code E-214 ?", filters={"doc": "05_codes_erreur.md"}, trace=True)
+print(ans.status, ans.answer, [c.quote for c in ans.citations], ans.trace["stages"])
+hits = rag.search("arrêt d'urgence", top_k=3, mmr_lambda=0.7)   # passages only
+```
 
 ## Design choices
 
@@ -108,35 +211,45 @@ The extractive generator cannot hallucinate (it only copies sentences), which ma
 | Reciprocal Rank Fusion | Combines ranks, so BM25 and cosine scores never need calibrating against each other. |
 | JSON schema + guided decoding | vLLM and Ollama can force valid JSON; the parser still tolerates prose around it for other servers. |
 | Quote verification with a number check | The most dangerous hallucination in technical docs is a wrong number. A test (`test_hallucinated_quote_triggers_retry_then_abstains`) caught exactly this bug during development. |
+| Claim-level faithfulness after citation checks | A true quote can sit next to an invented number. A test (`test_mistral_hallucinated_number_is_caught_then_abstains`) caught the checker accepting "12 seconds" because "AMR-CB-12" was in the passage: numbers are now matched as whole tokens. |
 | One corrective retry, then abstain | Gives the model a chance to copy the quote correctly, without looping. |
+| API keys only from environment variables | `api_key_env: MISTRAL_API_KEY`; the clients never print or log the key. |
 | Corpus IDF for abstention | If the key word of a question ("prix", "escaliers") never appears in the corpus, the system should not answer. |
 
 ## Project layout
 
 ```text
 grounded_rag/
-  ingest.py      PDF / Markdown loading, structure-aware chunking
-  text.py        FR/EN normalisation and tokenisation
-  bm25.py        BM25 Okapi from scratch
-  embeddings.py  offline n-gram embedder, sentence-transformers, OpenAI-compatible API
-  retriever.py   hybrid retrieval with RRF
-  llm.py         OpenAI-compatible client (vLLM/Ollama) + offline extractive baseline
-  generator.py   JSON validation, citation verification, retry, abstention
-  evaluation.py  Recall@k, MRR, nDCG, accuracy, refusal metrics
-  cli.py         grounded-rag ask | eval | serve
-  server.py      FastAPI endpoints
+  ingest.py        PDF / Markdown loading, chunking strategies, front matter metadata
+  filters.py       query-time metadata filters (=, in, ranges, contains)
+  text.py          FR/EN normalisation and tokenisation
+  bm25.py          BM25 Okapi from scratch
+  embeddings.py    offline n-grams, sentence-transformers (e5), OpenAI-compatible / Mistral API, disk cache
+  retriever.py     BM25 / dense / hybrid (RRF or weighted), filters, MMR, multi-query fusion
+  query.py         normalisation, filter extraction, rewriting, multi-query, HyDE
+  rerank.py        cross-encoder and LLM reranking
+  llm.py           OpenAI-compatible client (vLLM, Ollama, Mistral preset, streaming, usage) + extractive baseline
+  generator.py     JSON validation, citation verification, faithfulness, retry, abstention
+  faithfulness.py  claim-level checks: lexical, NLI, LLM judge
+  pipeline.py      orchestration of all stages + per-stage trace
+  trace.py         timings and debug information per stage
+  evaluation.py    Recall@k, MRR, nDCG, accuracy, refusal metrics
+  metrics.py       RAGAS-style end-to-end metrics, latency, tokens, cost
+  ablation.py      one-component-at-a-time comparisons
+  cli.py           grounded-rag ask | search | eval | ablate | serve
+  server.py        FastAPI: /ask, /ask/stream (SSE), /search, /health
+configs/           local LLM, Mistral, "everything on"
 data/demo_corpus/  fictional AMR-200 manual
 data/eval/qa.jsonl 40 annotated questions
 reports/           generated evaluation reports
-tests/             unit tests + regression guard on the demo set (run in CI)
+tests/             unit tests with fakes (no network), regression guard, mocked Mistral; real-model tests behind `-m models`
 ```
 
 ## Roadmap
 
-- Measure the full stack (multilingual-e5 + Qwen2.5-7B via vLLM) and publish the comparison with the offline baseline.
-- Cross-encoder reranking step and its effect on Recall@1.
-- LLM-as-a-judge check that the answer addresses the question (fixes the warranty case above).
-- Bigger evaluation set, with a held-out split for choosing thresholds.
+- Publish the measured rows that need models or an API key (e5, reranker, Mistral generation, rewriting, HyDE).
+- Check with the LLM judge that the answer addresses the question (the warranty case above).
+- Bigger evaluation set, with a held-out split for choosing thresholds and fusion weights.
 
 ## Author
 

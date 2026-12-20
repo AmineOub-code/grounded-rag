@@ -12,5 +12,26 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[dev]"
+      - run: ruff check .
       - run: pytest -q
-      - run: grounded-rag eval --compare --out reports/ci_eval.md
+      - run: grounded-rag eval --compare --ragas --out reports/ci_eval.md
+      - run: grounded-rag ablate --out reports/ci_ablation.md
+
+  # Real models (e5 embeddings, cross-encoder reranker, NLI): needs huggingface.co, so it is allowed to fail
+  # without blocking the build. Runs the tests marked `models` and the ablation with those components measured.
+  models:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e ".[dev,dense]"
+      - run: pytest -q -m models
+      - run: grounded-rag ablate --out reports/ci_ablation_models.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ablation-with-models
+          path: reports/ci_ablation_models.*
