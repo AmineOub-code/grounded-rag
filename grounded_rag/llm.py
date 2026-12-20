@@ -1,7 +1,11 @@
 """LLM backends. Both return a JSON *string*, so the same validation path is exercised online and offline.
 
-- OpenAICompatibleLLM: any /v1/chat/completions server (vLLM, Ollama, llama.cpp server, OpenAI...).
-  Uses `response_format: json_schema` so servers with guided decoding (vLLM, Ollama) are forced to emit valid JSON.
+- OpenAICompatibleLLM: any /v1/chat/completions server (vLLM, Ollama, llama.cpp server, OpenAI, Mistral...).
+  Uses `response_format: json_schema` so servers with guided decoding (vLLM, Ollama, Mistral) emit valid JSON.
+  Also exposes ``chat()`` (used by query rewriting, HyDE, LLM reranking and LLM-as-judge), optional streaming
+  (server-sent events) and the token usage of the last call (``last_usage``).
+- ``kind: mistral`` is a preset of the same client: https://api.mistral.ai/v1, ``mistral-small-latest``, key read
+  from the ``MISTRAL_API_KEY`` environment variable. The key is never logged nor printed.
 - ExtractiveLLM: deterministic, offline stand-in. It picks the passage sentences that best cover the question
   and abstains when coverage is too low. No generation, so it can never hallucinate: a useful baseline and the
   engine behind the test-suite and CI.
@@ -10,6 +14,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import re
 
 from .text import sentences, tokenize
@@ -46,27 +51,92 @@ def build_user_prompt(question: str, passages: list[str]) -> str:
     return f"Passages:\n{blocks}\n\nQuestion: {question}"
 
 
+def estimate_tokens(text: str) -> int:
+    """Rough token count (~4 characters per token for FR/EN) when the server does not report usage."""
+    return max(1, math.ceil(len(text) / 4)) if text else 0
+
+
 class OpenAICompatibleLLM:
     def __init__(self, model: str, base_url: str = "http://localhost:8000/v1", api_key: str = "EMPTY",
-                 temperature: float = 0.0, timeout: int = 120):
-        self.model, self.base_url, self.api_key = model, base_url.rstrip("/"), api_key
+                 temperature: float = 0.0, timeout: int = 120, response_format: str = "json_schema",
+                 system_prompt: str | None = None, stream: bool = False, max_tokens: int | None = None):
+        self.model, self.base_url, self._api_key = model, base_url.rstrip("/"), api_key
         self.temperature, self.timeout = temperature, timeout
+        self.response_format, self.system_prompt = response_format, system_prompt or SYSTEM_PROMPT
+        self.stream, self.max_tokens = stream, max_tokens
         self.name = model
+        self.last_usage: dict = {}
 
-    def complete(self, question: str, passages: list[str], feedback: str | None = None) -> str:
+    def __repr__(self) -> str:  # never print the key
+        return f"OpenAICompatibleLLM(model={self.model!r}, base_url={self.base_url!r})"
+
+    def _format(self, json_schema: dict | None) -> dict | None:
+        if json_schema is None or self.response_format == "none":
+            return None
+        if self.response_format == "json_object":
+            return {"type": "json_object"}
+        return {"type": "json_schema", "json_schema": {"name": "grounded_answer", "schema": json_schema}}
+
+    def chat(self, messages: list[dict], json_schema: dict | None = None, stream: bool | None = None,
+             on_token=None, temperature: float | None = None) -> str:
+        """One chat completion. Returns the message text; ``on_token(str)`` is called per streamed fragment."""
         import requests
 
-        messages = [{"role": "system", "content": SYSTEM_PROMPT},
+        stream = self.stream if stream is None else stream
+        stream = stream or on_token is not None
+        body = {"model": self.model, "messages": messages,
+                "temperature": self.temperature if temperature is None else temperature}
+        if self.max_tokens:
+            body["max_tokens"] = self.max_tokens
+        fmt = self._format(json_schema)
+        if fmt:
+            body["response_format"] = fmt
+        headers = {"Authorization": f"Bearer {self._api_key}"}
+        if not stream:
+            r = requests.post(f"{self.base_url}/chat/completions", json=body, timeout=self.timeout, headers=headers)
+            r.raise_for_status()
+            data = r.json()
+            self.last_usage = data.get("usage") or {}
+            return data["choices"][0]["message"]["content"]
+        body["stream"] = True
+        parts: list[str] = []
+        with requests.post(f"{self.base_url}/chat/completions", json=body, timeout=self.timeout, headers=headers,
+                           stream=True) as r:
+            r.raise_for_status()
+            text = consume_sse(r.iter_lines(decode_unicode=True), parts, on_token)
+        self.last_usage = text["usage"] or {"prompt_tokens": sum(estimate_tokens(m["content"]) for m in messages),
+                                            "completion_tokens": estimate_tokens("".join(parts)), "estimated": True}
+        return "".join(parts)
+
+    def complete(self, question: str, passages: list[str], feedback: str | None = None, on_token=None) -> str:
+        messages = [{"role": "system", "content": self.system_prompt},
                     {"role": "user", "content": build_user_prompt(question, passages)}]
         if feedback:
             messages.append({"role": "user", "content": feedback})
-        body = {"model": self.model, "messages": messages, "temperature": self.temperature,
-                "response_format": {"type": "json_schema",
-                                    "json_schema": {"name": "grounded_answer", "schema": ANSWER_SCHEMA}}}
-        r = requests.post(f"{self.base_url}/chat/completions", json=body, timeout=self.timeout,
-                          headers={"Authorization": f"Bearer {self.api_key}"})
-        r.raise_for_status()
-        return r.json()["choices"][0]["message"]["content"]
+        return self.chat(messages, json_schema=ANSWER_SCHEMA, on_token=on_token)
+
+
+def consume_sse(lines, parts: list[str], on_token=None) -> dict:
+    """Parse an OpenAI-style server-sent-events stream; appends content deltas to ``parts``."""
+    usage = None
+    for line in lines:
+        if not line or not line.startswith("data:"):
+            continue
+        payload = line[5:].strip()
+        if payload == "[DONE]":
+            break
+        try:
+            event = json.loads(payload)
+        except json.JSONDecodeError:
+            continue
+        usage = event.get("usage") or usage
+        for choice in event.get("choices", []):
+            delta = (choice.get("delta") or {}).get("content")
+            if delta:
+                parts.append(delta)
+                if on_token:
+                    on_token(delta)
+    return {"usage": usage}
 
 
 class ExtractiveLLM:
@@ -78,7 +148,7 @@ class ExtractiveLLM:
         # weight: if the key word of a question ("price", "stairs") never occurs, the system should abstain.
         self.idf = idf or {}
 
-    def complete(self, question: str, passages: list[str], feedback: str | None = None) -> str:
+    def complete(self, question: str, passages: list[str], feedback: str | None = None, on_token=None) -> str:
         q = set(tokenize(question))
         if not q:
             return json.dumps({"answerable": False, "answer": "Empty question.", "citations": []})
@@ -109,13 +179,35 @@ class ExtractiveLLM:
                            "citations": [{"source": i, "quote": s} for *_, i, s in best]}, ensure_ascii=False)
 
 
+PRESETS = {
+    # https://docs.mistral.ai : OpenAI-compatible chat completions, JSON schema structured outputs, SSE streaming.
+    "mistral": {"base_url": "https://api.mistral.ai/v1", "model": "mistral-small-latest", "api_key_env": "MISTRAL_API_KEY"},
+}
+
+
+def resolve_api_key(cfg: dict) -> str:
+    """Key from the env var named by ``api_key_env`` (preferred), else ``api_key``, else "EMPTY" (local servers)."""
+    env = cfg.get("api_key_env")
+    if env:
+        key = os.environ.get(env)
+        if not key:
+            raise RuntimeError(f"environment variable {env} is not set: export {env}=... (never put keys in YAML)")
+        return key
+    return cfg.get("api_key", "EMPTY")
+
+
 def make_llm(cfg: dict, idf: dict[str, float] | None = None):
     kind = cfg.get("kind", "extractive")
     if kind == "extractive":
-        return ExtractiveLLM(cfg.get("min_coverage", 0.5), idf=idf)
+        return ExtractiveLLM(cfg.get("min_coverage", 0.5), cfg.get("max_sentences", 2), idf=idf)
+    if kind in PRESETS:
+        cfg = {**PRESETS[kind], **cfg}
+        kind = "openai"
     if kind == "openai":
-        return OpenAICompatibleLLM(cfg["model"], cfg.get("base_url", "http://localhost:8000/v1"),
-                                   cfg.get("api_key", "EMPTY"), cfg.get("temperature", 0.0))
+        return OpenAICompatibleLLM(cfg["model"], cfg.get("base_url", "http://localhost:8000/v1"), resolve_api_key(cfg),
+                                   cfg.get("temperature", 0.0), cfg.get("timeout", 120),
+                                   cfg.get("response_format", "json_schema"), cfg.get("system_prompt"),
+                                   cfg.get("stream", False), cfg.get("max_tokens"))
     raise ValueError(f"unknown llm kind: {kind}")
 
 
