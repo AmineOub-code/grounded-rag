@@ -4,3 +4,7 @@ __pycache__/
 .venv/
 .pytest_cache/
 reports/ci_eval.*
+reports/my_eval.*
+build/
+dist/
+.ruff_cache/
