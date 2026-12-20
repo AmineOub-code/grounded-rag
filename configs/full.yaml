@@ -1,0 +1,14 @@
+# "Everything on": e5 embeddings + hybrid retrieval + cross-encoder reranking + parent-child chunks
+# + Mistral multi-query + Mistral generation with claim-level faithfulness.
+#   pip install -e ".[dense]" && export MISTRAL_API_KEY=...
+#   grounded-rag -c configs/full.yaml ask "Que faire si le robot affiche E-214 ?" --trace
+corpus: data/demo_corpus
+chunking: {strategy: parent_child, parent_max_words: 400, child_words: 80, child_overlap: 20}
+retrieval: {mode: hybrid, fusion: rrf, top_k: 5, mmr_lambda: 0.8}
+embedder: {kind: sentence-transformers, model: intfloat/multilingual-e5-small, cache_dir: .cache/embeddings}
+rerank: {kind: cross-encoder, model: BAAI/bge-reranker-v2-m3, top_n: 30}
+query: {multi_query: 3, llm: {kind: mistral}}
+llm: {kind: mistral}
+generation:
+  faithfulness: {kind: lexical, min_overlap: 0.5}
+  judge: {kind: mistral}

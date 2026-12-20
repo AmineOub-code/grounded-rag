@@ -1,0 +1,20 @@
+# Mistral API (https://docs.mistral.ai): generation, query rewriting and LLM-as-judge.
+#   export MISTRAL_API_KEY=...        # never put the key in this file
+#   grounded-rag -c configs/mistral.yaml ask "Comment réarmer le robot ?" --trace --stream
+#   grounded-rag -c configs/mistral.yaml eval --ragas --judge --out reports/eval_mistral.md
+corpus: data/demo_corpus
+retrieval:
+  mode: hybrid
+  top_k: 5
+query:
+  rewrite: false        # turn on for conversational questions
+  multi_query: 0
+llm:
+  kind: mistral         # preset: base_url https://api.mistral.ai/v1, key from MISTRAL_API_KEY
+  model: mistral-small-latest
+  temperature: 0.0
+generation:
+  faithfulness: {kind: lexical, min_overlap: 0.5}
+  judge: {kind: mistral, model: mistral-small-latest}
+# Check the current prices on mistral.ai before relying on cost estimates.
+# pricing: {input_per_m: ..., output_per_m: ..., currency: EUR}

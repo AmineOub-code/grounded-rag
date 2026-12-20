@@ -10,6 +10,10 @@ retrieval:
 embedder:
   kind: sentence-transformers
   model: intfloat/multilingual-e5-small
+rerank:
+  kind: cross-encoder
+  model: BAAI/bge-reranker-v2-m3
+  top_n: 30
 llm:
   kind: openai
   base_url: http://localhost:8000/v1

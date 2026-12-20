@@ -20,11 +20,20 @@ from dataclasses import dataclass
 
 from .text import fold, sentences, tokenize
 
-_NUMBER = re.compile(r"\d+(?:[.,]\d+)?")
+_TOKEN = re.compile(r"[a-z0-9]+(?:[.,_/-][a-z0-9]+)*")
 
 
 def numbers(text: str) -> list[str]:
-    return [n.replace(",", ".") for n in _NUMBER.findall(fold(text))]
+    """Numeric facts of a text: standalone numbers ("12", "0.9", "3-0") and identifiers containing digits ("e-214").
+
+    Matching is on whole tokens, so an invented "12" is not "supported" by the identifier "AMR-CB-12".
+    Decimal commas are normalised to points.
+    """
+    out = []
+    for tok in _TOKEN.findall(fold(text)):
+        if any(ch.isdigit() for ch in tok):
+            out.append(tok.replace(",", "."))
+    return out
 
 
 def split_claims(answer: str, verified_quotes: list[str] | None = None) -> list[str]:

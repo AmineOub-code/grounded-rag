@@ -1,14 +1,51 @@
-# Default configuration: runs fully offline, no GPU, no model download.
+# Default configuration: runs fully offline, no GPU, no model download, no API key.
+# Every key below is optional (defaults in grounded_rag/pipeline.py). Full reference: README "Configuration".
 corpus: data/demo_corpus
+
 chunking:
-  max_words: 220
+  strategy: markdown   # markdown (split on headings, then windows) | sliding (windows only) | parent_child
+  max_words: 220       # window size inside a section (markdown / sliding)
   overlap: 40
+  # parent_child only: index small children, give the whole parent section to the LLM
+  parent_max_words: 400
+  child_words: 80
+  child_overlap: 20
+
 retrieval:
-  mode: dense        # bm25 | dense | hybrid  (best on the demo set with the offline embedder; see README)
-  top_k: 5
+  mode: dense          # bm25 | dense | hybrid  (best on the demo set with the offline embedder; see README)
+  top_k: 5             # passages given to the generator
+  fusion: rrf          # hybrid only: rrf (rank-based) | weighted (alpha * dense + (1 - alpha) * bm25, min-max)
   rrf_k: 60
+  alpha: 0.5
+  mmr_lambda: null     # e.g. 0.7 to diversify the top-k (1 = pure relevance)
+  candidates: 50       # pool size for MMR / multi-query
+
 embedder:
-  kind: hashing      # offline TF-IDF on character n-grams
+  kind: hashing        # hashing (offline TF-IDF on character n-grams) | sentence-transformers | openai | mistral
+  # model: intfloat/multilingual-e5-small    # sentence-transformers: "query: " / "passage: " prefixes added
+  # cache_dir: .cache/embeddings             # on-disk cache for real embedders
+
+rerank:
+  kind: none           # none | cross-encoder (e.g. BAAI/bge-reranker-v2-m3) | llm
+  top_n: 30            # first-stage pool re-ordered by the reranker
+
+query:
+  rewrite: false       # LLM rewrites the question into a search query
+  multi_query: 0       # N LLM paraphrases, rankings fused with RRF
+  hyde: false          # embed an LLM-written hypothetical passage for the dense side
+  filters: {}          # {kind: rules, rules: [{field, pattern, value}]} | {kind: llm, fields: {...}} | {kind: "pkg.mod:fn"}
+  llm: null            # chat LLM for the options above, e.g. {kind: mistral}; defaults to `llm` if it can chat
+
 llm:
-  kind: extractive   # offline, deterministic, abstains below min_coverage
+  kind: extractive     # offline, deterministic, abstains below min_coverage | openai | mistral
   min_coverage: 0.4
+
+generation:
+  max_retries: 1       # corrective retries before abstaining
+  faithfulness:
+    kind: lexical      # off | lexical | llm (judge) | nli (multilingual NLI cross-encoder)
+    min_overlap: 0.5
+  scope: cited         # claims checked against the cited passages (or: retrieved)
+  judge: null          # LLM for faithfulness kind=llm and `eval --ragas --judge`, e.g. {kind: mistral}
+
+# pricing: {input_per_m: 0.1, output_per_m: 0.3, currency: EUR}   # optional cost estimate in eval reports
