@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "grounded-rag"
-version = "0.1.0"
+version = "0.2.0"
 description = "A local, evaluable RAG for technical documentation: every answer cites its source, or the system abstains."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -13,9 +13,9 @@ authors = [{ name = "Amine Oubraim" }]
 dependencies = ["numpy>=1.24", "scikit-learn>=1.3", "pypdf>=4", "pyyaml>=6", "requests>=2.31"]
 
 [project.optional-dependencies]
-dense = ["sentence-transformers>=3"]
+dense = ["sentence-transformers>=3"]  # e5 embeddings, cross-encoder reranker, NLI faithfulness
 api = ["fastapi>=0.110", "uvicorn>=0.29"]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "httpx>=0.27", "fastapi>=0.110", "ruff>=0.5"]
 
 [project.scripts]
 grounded-rag = "grounded_rag.cli:main"
@@ -25,3 +25,9 @@ include = ["grounded_rag*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-m 'not models'"
+markers = ["models: needs sentence-transformers + model downloads from huggingface.co (run with -m models)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"

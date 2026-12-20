@@ -41,7 +41,7 @@ class Chunk:
 
 
 _HEADING = re.compile(r"^(#{1,6})\s+(.*)$")
-_FRONT_MATTER = re.compile(r"\A---\s*\n(.*?)\n---\s*(?:\n|\Z)", re.S)
+_FRONT_MATTER = re.compile(r"\A---\s*\n(.*?)\n---\s*(?:\n|\Z)", re.DOTALL)
 
 STRATEGIES = ("markdown", "sliding", "parent_child")
 

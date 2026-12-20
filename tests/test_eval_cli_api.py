@@ -1,13 +1,18 @@
 import json
 
 import pytest
-
 from conftest import FakeChatLLM
-from grounded_rag.ablation import NOT_MEASURED_LLM, NOT_MEASURED_MODEL, ablation_markdown, run_ablation
+
+from grounded_rag.ablation import (
+    NOT_MEASURED_LLM,
+    NOT_MEASURED_MODEL,
+    ablation_markdown,
+    run_ablation,
+)
 from grounded_rag.cli import main
 from grounded_rag.evaluation import load_dataset
-from grounded_rag.metrics import context_precision, context_recall, rag_eval, token_f1
 from grounded_rag.ingest import Chunk
+from grounded_rag.metrics import context_precision, context_recall, rag_eval, token_f1
 from grounded_rag.pipeline import RAGPipeline, load_config
 from grounded_rag.retriever import Hit
 

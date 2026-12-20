@@ -4,16 +4,15 @@ from __future__ import annotations
 import re
 import unicodedata
 
-_STOPWORDS = set(
-    """
+_STOPWORDS_TEXT = """
     a au aux avec ce ces dans de des du elle en et eux il ils je la le les leur lui ma mais me meme mes moi mon ne nos
     notre nous on ou par pas pour qu que qui sa se ses son sur ta te tes toi ton tu un une vos votre vous c d j l m n s t y
     est sont etre ete fait faut peut doit cette cet celui celle comme plus ou si quel quelle quels quelles quand comment
     the of and to in is are be for on with as by at or an it this that from which what when how does do can should was
     combien comment pourquoi quoi faire veut dire signifie lequel laquelle partir avant apres tout seul
     much many long whose who where why get there
-    """.split()
-)
+    """
+_STOPWORDS = set(_STOPWORDS_TEXT.split())
 
 _WORD = re.compile(r"[a-z0-9]+(?:[._-][a-z0-9]+)*")
 

@@ -8,8 +8,8 @@ from __future__ import annotations
 import time
 
 from .evaluation import retrieval_metrics
-from .pipeline import RAGPipeline, deep_merge
 from .metrics import rag_eval
+from .pipeline import RAGPipeline, deep_merge
 
 NOT_MEASURED_MODEL = "non mesuré ici (modèle non téléchargeable dans cet environnement)"
 NOT_MEASURED_LLM = "non mesuré ici (clé MISTRAL_API_KEY absente ou API injoignable)"
@@ -70,7 +70,7 @@ def run_ablation(base_cfg: dict, dataset: list[dict], variants: dict[str, dict] 
             rag = RAGPipeline(cfg)
             ret = retrieval_metrics(_PipelineSearch(rag), dataset, kk)["all"]
             e2e = rag_eval(rag, dataset, judge=judge, pricing=pricing)
-        except Exception as exc:  # component unavailable here: say so, never invent a number
+        except Exception as exc:  # noqa: BLE001 — component unavailable here: say so, never invent a number
             rows.append({"variant": name, "measured": False, "reason": _reason(exc)})
             continue
         e2e.pop("rows", None)
@@ -86,10 +86,10 @@ def _pct(x):
 def ablation_markdown(rows: list[dict], title: str = "Ablation") -> str:
     k = next((r["k"] for r in rows if r.get("measured")), 5)
     lines = [f"# {title}\n",
-             "Une ligne = une configuration ; tout le reste est identique. Métriques définies dans "
-             "`grounded_rag/metrics.py` (juge déterministe sauf mention).\n",
-             f"| Configuration | Recall@1 | Recall@{k} | MRR | Context precision | Context recall | Faithfulness | "
-             "Answer relevancy | Réponses correctes | Refus corrects | Latence p50 / p95 |",
+             ("Une ligne = une configuration ; tout le reste est identique. Métriques définies dans "
+              "`grounded_rag/metrics.py` (juge déterministe sauf mention).\n"),
+             (f"| Configuration | Recall@1 | Recall@{k} | MRR | Context precision | Context recall | Faithfulness | "
+              "Answer relevancy | Réponses correctes | Refus corrects | Latence p50 / p95 |"),
              "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         if not r["measured"]:

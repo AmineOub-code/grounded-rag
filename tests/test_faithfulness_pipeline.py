@@ -1,9 +1,14 @@
 import json
 
 import pytest
-
 from conftest import FakeChatLLM, FakeEmbedder, FakeReranker, answer_json
-from grounded_rag.faithfulness import LexicalChecker, LLMChecker, make_checker, split_claims
+
+from grounded_rag.faithfulness import (
+    LexicalChecker,
+    LLMChecker,
+    make_checker,
+    split_claims,
+)
 from grounded_rag.generator import generate
 from grounded_rag.ingest import Chunk
 from grounded_rag.pipeline import RAGPipeline, deep_merge, load_config

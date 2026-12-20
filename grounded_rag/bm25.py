@@ -17,7 +17,7 @@ class BM25:
         self.tf: list[Counter] = []
         self.doc_len: np.ndarray | None = None
 
-    def fit(self, texts: list[str]) -> "BM25":
+    def fit(self, texts: list[str]) -> BM25:
         docs = [tokenize(t) for t in texts]
         self.tf = [Counter(d) for d in docs]
         self.doc_len = np.array([len(d) for d in docs], dtype=float)

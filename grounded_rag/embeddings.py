@@ -12,11 +12,11 @@ do not use them, e.g. most OpenAI-style APIs).
 """
 from __future__ import annotations
 
-import numpy as np
-
 import hashlib
 import os
 from pathlib import Path
+
+import numpy as np
 
 from .text import fold
 
@@ -37,7 +37,7 @@ class HashingEmbedder:
         self._tfidf = TfidfTransformer(sublinear_tf=True)
         self._fitted = False
 
-    def fit(self, texts: list[str]) -> "HashingEmbedder":
+    def fit(self, texts: list[str]) -> HashingEmbedder:
         self._tfidf.fit(self._vec.transform(texts))
         self._fitted = True
         return self
@@ -52,7 +52,9 @@ class HashingEmbedder:
 class SentenceTransformerEmbedder:
     def __init__(self, model: str = "intfloat/multilingual-e5-small", query_prefix="query: ", passage_prefix="passage: ",
                  device: str | None = None, batch_size: int = 32):
-        from sentence_transformers import SentenceTransformer  # optional dependency, lazy import
+        from sentence_transformers import (
+            SentenceTransformer,  # optional dependency, lazy import
+        )
 
         self.name = model
         self._model = SentenceTransformer(model, device=device)

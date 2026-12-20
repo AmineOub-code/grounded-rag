@@ -60,7 +60,7 @@ def create_app(cfg: dict | None = None, pipeline: RAGPipeline | None = None) -> 
             try:
                 ans = rag.ask(q.question, trace=q.trace, on_token=lambda t: events.put(("token", t)), **q.options())
                 events.put(("answer", ans.to_dict()))
-            except Exception as exc:  # surface the error to the client instead of hanging
+            except Exception as exc:  # noqa: BLE001 — surface the error to the client instead of hanging
                 events.put(("error", {"error": str(exc)}))
             events.put(None)
 

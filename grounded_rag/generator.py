@@ -130,7 +130,7 @@ def generate(question: str, hits: list[Hit], llm, max_retries: int = 1, faithful
         try:
             data = parse_json(llm.complete(question, passages, feedback, on_token=on_token)
                               if on_token else llm.complete(question, passages, feedback))
-        except Exception as exc:  # invalid JSON or transport error
+        except Exception as exc:  # noqa: BLE001 — invalid JSON or transport error
             add_usage()
             all_errors.append(f"attempt {attempt}: {exc}")
             feedback = "Your previous output was not valid JSON for the schema. Return only the JSON object."

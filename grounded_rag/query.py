@@ -41,7 +41,7 @@ def normalize(question: str) -> str:
 
 
 def _json(raw: str) -> dict:
-    m = re.search(r"\{.*\}", raw or "", re.S)
+    m = re.search(r"\{.*\}", raw or "", re.DOTALL)
     try:
         return json.loads(m.group(0) if m else raw)
     except (json.JSONDecodeError, TypeError):
@@ -69,7 +69,7 @@ class RuleFilterExtractor:
     """
 
     def __init__(self, rules: list[dict]):
-        self.rules = [(r["field"], re.compile(r["pattern"], re.I), r.get("value")) for r in rules]
+        self.rules = [(r["field"], re.compile(r["pattern"], re.IGNORECASE), r.get("value")) for r in rules]
 
     def __call__(self, question: str) -> tuple[str, dict]:
         filters: dict = {}
@@ -134,7 +134,7 @@ class QueryProcessor:
         if extract_filters and self.extractor is not None:
             try:
                 p.search_query, p.filters = self.extractor(q)
-            except Exception as exc:  # a broken extractor must not break the query
+            except Exception as exc:  # noqa: BLE001 — a broken extractor must not break the query
                 p.notes.append(f"filter extraction failed: {exc}")
         rewrite = self.cfg.get("rewrite", False) if rewrite is None else rewrite
         multi_query = self.cfg.get("multi_query", 0) if multi_query is None else multi_query

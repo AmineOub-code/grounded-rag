@@ -106,9 +106,9 @@ class LLMChecker:
             raw = self.llm.chat([{"role": "user", "content": _JUDGE.format(
                 passages="\n\n".join(f"[{i}] {p}" for i, p in enumerate(passages, 1)),
                 claims="\n".join(f"{i}. {c}" for i, c in enumerate(claims, 1)))}], json_schema={"type": "object"})
-            m = re.search(r"\{.*\}", raw, re.S)
+            m = re.search(r"\{.*\}", raw, re.DOTALL)
             verdicts = json.loads(m.group(0) if m else raw)["supported"]
-        except Exception as exc:  # judge unavailable -> deterministic fallback
+        except Exception as exc:  # noqa: BLE001 — judge unavailable -> deterministic fallback
             for c in lex:
                 c.reason = (c.reason + f" (llm judge failed: {exc})").strip()
             return lex

@@ -82,8 +82,8 @@ def cmd_eval(args, cfg):
     rag = RAGPipeline(cfg)
     k = cfg["retrieval"]["top_k"]
     lines = ["# Evaluation report\n",
-             f"- Corpus: `{cfg['corpus']}` ({len(rag.chunks)} chunks) · Dataset: `{args.dataset}` "
-             f"({sum(d['answerable'] for d in ds)} answerable, {sum(not d['answerable'] for d in ds)} unanswerable)",
+             (f"- Corpus: `{cfg['corpus']}` ({len(rag.chunks)} chunks) · Dataset: `{args.dataset}` "
+              f"({sum(d['answerable'] for d in ds)} answerable, {sum(not d['answerable'] for d in ds)} unanswerable)"),
              f"- Embedder: `{rag.retriever.embedder.name}` · LLM: `{rag.llm.name}` · top_k = {k}\n",
              "## Retrieval\n", f"| Mode | Recall@1 | Recall@3 | Recall@{k} | MRR | nDCG@{k} |", "|---|---|---|---|---|---|"]
     out = {"retrieval": {}, "answers": {}}
@@ -96,7 +96,7 @@ def cmd_eval(args, cfg):
         a = m["all"]
         lines.append(f"| {mode} | {_fmt(a['recall@1'])} | {_fmt(a['recall@3'])} | {_fmt(a[f'recall@{k}'])} | "
                      f"{a['mrr']:.3f} | {a[f'ndcg@{k}']:.3f} |")
-    m = out["retrieval"][cfg["retrieval"]["mode"]] if cfg["retrieval"]["mode"] in out["retrieval"] else None
+    m = out["retrieval"].get(cfg["retrieval"]["mode"])
     if m:
         lines += ["", f"Recall@{k} by question type ({cfg['retrieval']['mode']}):", "",
                   "| Type | n | Recall@1 | Recall@" + str(k) + " |", "|---|---|---|---|"]
@@ -121,13 +121,13 @@ def cmd_eval(args, cfg):
         r = rag_eval(rag, ds, judge=judge, pricing=cfg.get("pricing"))
         out["ragas"] = r
         lines += ["", f"## End-to-end (RAGAS-style, judge: {r['judge']})\n",
-                  "| Context precision | Context recall | Faithfulness | Answer relevancy | Answer correctness | "
-                  "Answer F1 | Refusal accuracy | Latency p50 / p95 | Tokens in / out |",
+                  ("| Context precision | Context recall | Faithfulness | Answer relevancy | Answer correctness | "
+                   "Answer F1 | Refusal accuracy | Latency p50 / p95 | Tokens in / out |"),
                   "|---|---|---|---|---|---|---|---|---|",
-                  f"| {_fmt(r['context_precision'])} | {_fmt(r['context_recall'])} | {_fmt(r['faithfulness'])} | "
-                  f"{_fmt(r['answer_relevancy'])} | {_fmt(r['answer_correctness'])} | {_fmt(r['answer_f1'])} | "
-                  f"{_fmt(r['refusal_accuracy'])} | {r['latency_ms_p50']:.1f} / {r['latency_ms_p95']:.1f} ms | "
-                  f"{r['tokens_in']} / {r['tokens_out']} |"]
+                  (f"| {_fmt(r['context_precision'])} | {_fmt(r['context_recall'])} | {_fmt(r['faithfulness'])} | "
+                   f"{_fmt(r['answer_relevancy'])} | {_fmt(r['answer_correctness'])} | {_fmt(r['answer_f1'])} | "
+                   f"{_fmt(r['refusal_accuracy'])} | {r['latency_ms_p50']:.1f} / {r['latency_ms_p95']:.1f} ms | "
+                   f"{r['tokens_in']} / {r['tokens_out']} |")]
     report = "\n".join(lines) + "\n"
     print(report)
     _write(args.out, report, out)

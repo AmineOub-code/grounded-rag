@@ -1,5 +1,12 @@
 from grounded_rag.filters import matches, parse_cli_filters
-from grounded_rag.ingest import Chunk, build_chunks, parse_front_matter, split_markdown, split_parent_child, split_sliding
+from grounded_rag.ingest import (
+    Chunk,
+    build_chunks,
+    parse_front_matter,
+    split_markdown,
+    split_parent_child,
+    split_sliding,
+)
 
 DOC = """---
 team: PSG

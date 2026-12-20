@@ -105,21 +105,21 @@ def token_f1(pred: str, ref: str) -> float:
 def _judge_raw(judge, prompt: str) -> dict:
     raw = judge.chat([{"role": "user", "content": prompt + '\nReturn only JSON: {"value": ...}'}],
                      json_schema={"type": "object"})
-    m = re.search(r"\{.*\}", raw, re.S)
+    m = re.search(r"\{.*\}", raw, re.DOTALL)
     return json.loads(m.group(0) if m else raw)
 
 
 def _judge_bool(judge, prompt: str) -> bool:
     try:
         return bool(_judge_raw(judge, prompt + " Answer true or false.")["value"])
-    except Exception:
+    except Exception:  # noqa: BLE001
         return False
 
 
 def _judge_grade(judge, prompt: str) -> float | None:
     try:
         return float(np.clip(float(_judge_raw(judge, prompt)["value"]), 0, 1))
-    except Exception:
+    except Exception:  # noqa: BLE001
         return None
 
 

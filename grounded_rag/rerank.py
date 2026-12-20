@@ -20,7 +20,9 @@ from .retriever import Hit
 class CrossEncoderReranker:
     def __init__(self, model: str = "BAAI/bge-reranker-v2-m3", device: str | None = None, batch_size: int = 16,
                  max_length: int = 512):
-        from sentence_transformers import CrossEncoder  # optional dependency, lazy import
+        from sentence_transformers import (
+            CrossEncoder,  # optional dependency, lazy import
+        )
 
         self.name = model
         self._model = CrossEncoder(model, device=device, max_length=max_length)
@@ -51,7 +53,7 @@ class LLMReranker:
                             json_schema={"type": "object", "properties": {"grades": {"type": "array",
                                                                                      "items": {"type": "integer"}}},
                                          "required": ["grades"]})
-        m = re.search(r"\{.*\}", raw, re.S)
+        m = re.search(r"\{.*\}", raw, re.DOTALL)
         grades = json.loads(m.group(0) if m else raw).get("grades", [])
         grades = [float(g) for g in grades][: len(passages)]
         return grades + [0.0] * (len(passages) - len(grades))

@@ -2,8 +2,8 @@ import json
 
 import pytest
 import requests
-
 from conftest import FakeChatLLM, FakeReranker
+
 from grounded_rag.ingest import Chunk
 from grounded_rag.llm import ANSWER_SCHEMA, OpenAICompatibleLLM, consume_sse, make_llm
 from grounded_rag.query import QueryProcessor, RuleFilterExtractor, normalize
@@ -114,7 +114,8 @@ def test_llm_filter_extractor_keeps_only_allowed_values():
 
 
 def test_custom_extractor_plugin(monkeypatch):
-    import types, sys
+    import sys
+    import types
 
     mod = types.ModuleType("my_extractor")
     mod.extract = lambda q: (q, {"team": "PSG"}) if "PSG" in q else (q, {})
