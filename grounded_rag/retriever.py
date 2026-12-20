@@ -1,7 +1,13 @@
-"""Hybrid retrieval: BM25 + embeddings, fused with Reciprocal Rank Fusion (RRF).
+"""Retrieval: BM25, dense embeddings, or both fused; optional MMR diversification and metadata filters.
 
-BM25 nails exact identifiers (error codes, part numbers, parameter names); embeddings catch paraphrases.
-RRF combines ranks rather than raw scores, so the two scales never need calibrating against each other.
+BM25 nails exact identifiers (error codes, part numbers, names); embeddings catch paraphrases. Two fusions:
+
+- ``rrf`` (Reciprocal Rank Fusion, default): combines ranks, so the two score scales never need calibrating.
+- ``weighted``: ``alpha * dense + (1 - alpha) * bm25`` after min-max normalisation of each score list. Lets you
+  tune how much each signal counts, at the price of depending on score distributions.
+
+MMR (Maximal Marginal Relevance) re-orders the candidate pool to trade relevance for diversity, so that the top-k
+does not contain five near-duplicate windows of the same section.
 """
 from __future__ import annotations
 
@@ -10,7 +16,11 @@ from dataclasses import dataclass
 import numpy as np
 
 from .bm25 import BM25
+from .filters import mask
 from .ingest import Chunk
+
+MODES = ("bm25", "dense", "hybrid")
+FUSIONS = ("rrf", "weighted")
 
 
 @dataclass
@@ -19,6 +29,7 @@ class Hit:
     score: float
     bm25: float
     dense: float
+    rerank: float | None = None
 
 
 def rrf(rankings: list[np.ndarray], k: int = 60) -> np.ndarray:
@@ -30,30 +41,102 @@ def rrf(rankings: list[np.ndarray], k: int = 60) -> np.ndarray:
     return fused
 
 
+def minmax(x: np.ndarray) -> np.ndarray:
+    lo, hi = float(np.min(x)), float(np.max(x))
+    return np.zeros_like(x, dtype=float) if hi - lo < 1e-12 else (x - lo) / (hi - lo)
+
+
+def _to_dense_rows(m) -> np.ndarray:
+    return m.toarray() if hasattr(m, "toarray") else np.asarray(m)
+
+
+def mmr(query_vec: np.ndarray, cand_vecs: np.ndarray, relevance: np.ndarray, k: int, lam: float = 0.7) -> list[int]:
+    """Greedy MMR. Returns positions (into the candidate arrays) in selection order.
+
+    score(d) = lam * relevance(d) - (1 - lam) * max_{s in selected} sim(d, s); relevance is min-max normalised.
+    """
+    rel = minmax(np.asarray(relevance, dtype=float))
+    sims = cand_vecs @ cand_vecs.T
+    chosen: list[int] = []
+    remaining = list(range(len(rel)))
+    while remaining and len(chosen) < k:
+        if not chosen:
+            best = max(remaining, key=lambda i: rel[i])
+        else:
+            best = max(remaining, key=lambda i: lam * rel[i] - (1 - lam) * max(sims[i, j] for j in chosen))
+        chosen.append(best)
+        remaining.remove(best)
+    return chosen
+
+
 class HybridRetriever:
-    def __init__(self, chunks: list[Chunk], embedder, mode: str = "hybrid", rrf_k: int = 60):
-        assert mode in {"bm25", "dense", "hybrid"}
+    def __init__(self, chunks: list[Chunk], embedder, mode: str = "hybrid", rrf_k: int = 60,
+                 fusion: str = "rrf", alpha: float = 0.5, mmr_lambda: float | None = None, candidates: int = 50):
+        assert mode in MODES, f"mode must be one of {MODES}"
+        assert fusion in FUSIONS, f"fusion must be one of {FUSIONS}"
         self.chunks, self.embedder, self.mode, self.rrf_k = chunks, embedder, mode, rrf_k
+        self.fusion, self.alpha, self.mmr_lambda, self.candidates = fusion, alpha, mmr_lambda, candidates
         texts = [c.text for c in chunks]
         self.bm25 = BM25().fit(texts)
         self.embedder.fit(texts)
         self.matrix = self.embedder.encode(texts)
 
-    def _dense_scores(self, query: str) -> np.ndarray:
-        q = self.embedder.encode([query], is_query=True)
-        s = self.matrix @ q.T
-        s = s.toarray() if hasattr(s, "toarray") else np.asarray(s)
-        return s.ravel()
+    # -- scores ---------------------------------------------------------------------------------------------
+    def _query_vec(self, query: str, as_passage: bool = False):
+        return self.embedder.encode([query], is_query=not as_passage)
 
-    def search(self, query: str, k: int = 5) -> list[Hit]:
+    def dense_scores(self, query: str, as_passage: bool = False) -> np.ndarray:
+        """Cosine similarity of every chunk with the query (``as_passage`` for HyDE: embed a fake passage)."""
+        s = self.matrix @ self._query_vec(query, as_passage).T
+        return _to_dense_rows(s).ravel()
+
+    _dense_scores = dense_scores  # v0.1 name
+
+    def fused_scores(self, query: str, mode: str | None = None, dense_query: str | None = None):
+        """Returns (final, bm25, dense) score arrays over all chunks. ``dense_query`` overrides the text embedded
+        for the dense side (HyDE)."""
+        mode = mode or self.mode
         bm = self.bm25.scores(query)
-        de = self._dense_scores(query)
-        if self.mode == "bm25":
+        de = self.dense_scores(dense_query, as_passage=True) if dense_query else self.dense_scores(query)
+        if mode == "bm25":
             final = bm
-        elif self.mode == "dense":
+        elif mode == "dense":
             final = de
+        elif self.fusion == "weighted":
+            final = self.alpha * minmax(de) + (1 - self.alpha) * minmax(bm)
+            final = np.where((bm > 0) | (de > 0), final, 0.0)
         else:
             final = rrf([np.argsort(-bm), np.argsort(-de)], self.rrf_k)
             final = np.where((bm > 0) | (de > 0), final, 0.0)
-        order = np.argsort(-final)[:k]
-        return [Hit(self.chunks[i], float(final[i]), float(bm[i]), float(de[i])) for i in order if final[i] > 0]
+        return final, bm, de
+
+    # -- search ---------------------------------------------------------------------------------------------
+    def search(self, query: str, k: int = 5, filters: dict | None = None, mode: str | None = None,
+               mmr_lambda: float | None = None, dense_query: str | None = None) -> list[Hit]:
+        final, bm, de = self.fused_scores(query, mode, dense_query)
+        if filters:
+            final = np.where(np.array(mask(self.chunks, filters)), final, 0.0)
+        lam = self.mmr_lambda if mmr_lambda is None else mmr_lambda
+        if lam is not None and lam < 1.0:
+            pool = [i for i in np.argsort(-final)[: max(self.candidates, k)] if final[i] > 0]
+            if not pool:
+                return []
+            vecs = _to_dense_rows(self.matrix[pool])
+            order = [pool[p] for p in mmr(None, vecs, final[pool], k, lam)]
+        else:
+            order = [i for i in np.argsort(-final)[:k] if final[i] > 0]
+        return [Hit(self.chunks[i], float(final[i]), float(bm[i]), float(de[i])) for i in order]
+
+    def search_many(self, queries: list[str], k: int = 5, filters: dict | None = None,
+                    mode: str | None = None) -> list[Hit]:
+        """Multi-query retrieval: rank lists of every query variant fused with RRF (first query = original)."""
+        lists = [self.search(q, max(k, self.candidates), filters, mode, mmr_lambda=1.0) for q in queries]
+        scores: dict[str, float] = {}
+        best: dict[str, Hit] = {}
+        for hits in lists:
+            for rank, h in enumerate(hits, start=1):
+                scores[h.chunk.id] = scores.get(h.chunk.id, 0.0) + 1.0 / (self.rrf_k + rank)
+                if h.chunk.id not in best:
+                    best[h.chunk.id] = h
+        ranked = sorted(scores, key=lambda cid: -scores[cid])[:k]
+        return [Hit(best[c].chunk, scores[c], best[c].bm25, best[c].dense) for c in ranked]

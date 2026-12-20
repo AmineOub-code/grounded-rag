@@ -8,3 +8,4 @@ reports/my_eval.*
 build/
 dist/
 .ruff_cache/
+.cache/
