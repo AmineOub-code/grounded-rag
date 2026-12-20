@@ -37,6 +37,7 @@ class Answer:
     claims: list[dict] = field(default_factory=list)
     usage: dict = field(default_factory=dict)
     trace: dict | None = None
+    hits: list = field(default_factory=list, repr=False)  # passages given to the LLM (not serialised)
 
     def to_dict(self) -> dict:
         d = {"question": self.question, "status": self.status, "answer": self.answer, "attempts": self.attempts,

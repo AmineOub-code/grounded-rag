@@ -135,6 +135,7 @@ class RAGPipeline:
                            on_token)
             st.update({"status": ans.status, "attempts": ans.attempts, "prompt_tokens_est": prompt_tokens,
                        "usage": ans.usage or None})
+        ans.hits = hits
         if trace:
             ans.trace = tr.to_dict()
         return ans

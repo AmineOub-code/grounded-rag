@@ -50,22 +50,26 @@ def _to_dense_rows(m) -> np.ndarray:
     return m.toarray() if hasattr(m, "toarray") else np.asarray(m)
 
 
-def mmr(query_vec: np.ndarray, cand_vecs: np.ndarray, relevance: np.ndarray, k: int, lam: float = 0.7) -> list[int]:
+def mmr(query_vec, cand_vecs, relevance: np.ndarray, k: int, lam: float = 0.7, sims: np.ndarray | None = None) -> list[int]:
     """Greedy MMR. Returns positions (into the candidate arrays) in selection order.
 
     score(d) = lam * relevance(d) - (1 - lam) * max_{s in selected} sim(d, s); relevance is min-max normalised.
+    ``sims`` (candidate x candidate cosine) can be passed precomputed; otherwise ``cand_vecs @ cand_vecs.T``.
     """
     rel = minmax(np.asarray(relevance, dtype=float))
-    sims = cand_vecs @ cand_vecs.T
+    if sims is None:
+        sims = _to_dense_rows(cand_vecs @ cand_vecs.T)
+    n = len(rel)
+    max_sim = np.full(n, -np.inf)
+    free = np.ones(n, dtype=bool)
     chosen: list[int] = []
-    remaining = list(range(len(rel)))
-    while remaining and len(chosen) < k:
-        if not chosen:
-            best = max(remaining, key=lambda i: rel[i])
-        else:
-            best = max(remaining, key=lambda i: lam * rel[i] - (1 - lam) * max(sims[i, j] for j in chosen))
+    while free.any() and len(chosen) < k:
+        score = np.where(np.isfinite(max_sim), lam * rel - (1 - lam) * max_sim, rel)
+        score[~free] = -np.inf
+        best = int(np.argmax(score))
         chosen.append(best)
-        remaining.remove(best)
+        free[best] = False
+        max_sim = np.maximum(max_sim, sims[:, best])
     return chosen
 
 
@@ -121,8 +125,9 @@ class HybridRetriever:
             pool = [i for i in np.argsort(-final)[: max(self.candidates, k)] if final[i] > 0]
             if not pool:
                 return []
-            vecs = _to_dense_rows(self.matrix[pool])
-            order = [pool[p] for p in mmr(None, vecs, final[pool], k, lam)]
+            sub = self.matrix[pool]
+            sims = _to_dense_rows(sub @ sub.T)  # stays sparse-friendly: only pool x pool is densified
+            order = [pool[p] for p in mmr(None, None, final[pool], k, lam, sims)]
         else:
             order = [i for i in np.argsort(-final)[:k] if final[i] > 0]
         return [Hit(self.chunks[i], float(final[i]), float(bm[i]), float(de[i])) for i in order]

@@ -22,9 +22,20 @@ def load_dataset(path: str | Path) -> list[dict]:
     return [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+def is_relevant(chunk, item) -> bool:
+    """Relevant = right document and right section. Chunks without a heading path (sliding windows, PDF pages)
+    cannot be matched on their section label, so for them the section heading must appear in the chunk text."""
+    if chunk.doc != item["doc"]:
+        return False
+    section = fold(item["section"])
+    if section in fold(chunk.section):
+        return True
+    return not chunk.meta.get("heading_path", True) and section in fold(chunk.text)
+
+
 def first_relevant_rank(hits, item) -> int | None:
     for rank, h in enumerate(hits, start=1):
-        if h.chunk.doc == item["doc"] and fold(item["section"]) in fold(h.chunk.section):
+        if is_relevant(h.chunk, item):
             return rank
     return None
 
