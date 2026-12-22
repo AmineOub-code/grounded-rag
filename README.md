@@ -10,7 +10,7 @@ In industry, a wrong answer from a documentation assistant is worse than no answ
 2. **Understand the query**: normalisation, metadata-filter extraction (rules, LLM or your own plugin), optional LLM **rewriting**, **multi-query** expansion and **HyDE**.
 3. **Retrieve** with BM25 (written from scratch) + embeddings (offline n-grams, multilingual e5, or an API), fused with **RRF** or a **weighted** sum, optionally diversified with **MMR**; then **rerank** with a cross-encoder.
 4. **Generate** with any OpenAI-compatible LLM (vLLM, Ollama, **Mistral** preset) under a **JSON schema**: `{answerable, answer, citations[{source, quote}]}`, streaming included.
-5. **Verify** every citation (the quote must be in its passage, numbers included) **and every claim** of the answer (claim-level faithfulness: lexical, NLI or LLM judge). If not, one corrective retry, then the system abstains.
+5. **Verify** every citation (the quote must be in its passage, numbers included) and check the other sentences of the answer against it (claim-level faithfulness: word overlap by default, NLI or LLM judge in option; see the limits below). If not, one corrective retry, then the system abstains.
 6. **Measure** everything: retrieval (Recall@k, MRR, nDCG), RAGAS-style end-to-end metrics (context precision/recall, faithfulness, answer relevancy/correctness, refusals, latency, tokens and cost), and an **ablation** runner that changes one component at a time.
 7. **Observe**: every answer can carry a per-stage trace (timings, retrieved passages and scores, token counts), in the CLI (`--trace`) and the API (`"trace": true`).
 
@@ -116,6 +116,7 @@ Median latency of the offline pipeline: about 2 ms per question on CPU (retrieva
 - **The threshold is a safety dial.** Lowering it answers more questions but doubles the share of wrong answers (3.3 % → 6.7 %). For maintenance documentation, I chose 0.4: a refusal costs a look in the manual, a wrong answer can cost a machine. This value was chosen on the same 40 questions, so treat it as a starting point, not a tuned result.
 - **Hybrid is not automatically better.** On this small French corpus, character n-grams already capture exact identifiers, so adding BM25 through RRF slightly hurts. The default config therefore uses the best measured mode. With real dense embeddings the balance changes, which is why `--compare` exists: measure on your corpus, don't assume.
 - **Known failures, kept visible on purpose:**
+  - **The default claim check is word overlap, not understanding.** Its first version accepted *"Ne jamais appuyer sur le bouton bleu RESET"* against a manual that says to press it: 30 hand-written contradictions out of 30 passed. It now compares negations and a few opposites (colours, left/right, max/min) clause by clause: 8 out of 30 still pass (for example *"mode automatique"* instead of *"mode manuel"*), and 2 faithful sentences out of 32 are wrongly refused. Do not rely on it alone for safety instructions: use `kind: llm` or `kind: nli`, then have a person check.
   - *"Quelle est la durée de la garantie des moteurs ?"* is answered with the **battery** warranty: lexically close, semantically wrong. This is the 1 unanswerable question out of 10 that slips through. Fixing it needs an LLM that checks the answer matches the question, not just the quote.
   - *"Quel poids maximum peut-on poser sur le plateau ?"*: the manual says "charge utile", not "poids". Retrieval finds the right passage, but the extractive generator refuses. A dense model and an LLM are needed for paraphrases.
   - English questions over French documents are found by retrieval but not answered by the extractive generator: cross-lingual answering is a job for the LLM.
@@ -169,7 +170,7 @@ What it shows:
 | Reranking | Cross-encoder on the top-N | Precision@1 when the right passage is in the pool | One model pass per pair | `rerank.kind: cross-encoder` |
 | Generation | JSON schema + verbatim quotes | Machine-checkable answers | Needs a model that follows schemas | `llm` |
 | Verification | Citation check (numbers included) | Catches invented quotes | — | always on |
-| | Claim-level faithfulness | Catches facts added *around* true quotes | Lexical: strict on paraphrases; NLI/LLM: slower | `generation.faithfulness` |
+| | Claim-level faithfulness | Catches facts added *around* true quotes | Lexical: word overlap plus a short list of contradictions, not understanding; NLI/LLM: slower, not measured here | `generation.faithfulness` |
 | | Abstention | Out-of-scope questions | False refusals: a dial, not a bug | `min_coverage`, retry → abstain |
 | Evaluation | Retrieval metrics | Is the answer in what the LLM sees? | Needs labelled questions | `eval --compare` |
 | | RAGAS-style metrics | End-to-end quality and failure modes | LLM judges are noisy: keep deterministic fallbacks | `eval --ragas [--judge]` |

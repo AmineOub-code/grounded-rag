@@ -6,8 +6,11 @@ answer is split into claims (sentences) and each claim is checked against the ci
 passages, ``scope: retrieved``).
 
 Checkers (``generation.faithfulness``):
-- ``lexical`` (default, deterministic): every number of the claim appears in one passage, and that passage covers at
-  least ``min_overlap`` of the claim's content words (accent-insensitive, light stemming).
+- ``lexical`` (default, deterministic): every number of the claim appears in one passage, that passage covers at
+  least ``min_overlap`` of the claim's content words (accent-insensitive, light stemming), and no clause of the claim
+  negates the matching clause of the passage or replaces one of its words by an opposite ("red" for "blue").
+  This is word overlap plus a short list of contradictions, not language understanding: prefer ``llm`` or ``nli``
+  when a wrong answer has consequences.
 - ``llm``: a chat model judges each claim (JSON ``{"supported": [true, false, ...]}``); falls back to lexical on error.
 - ``nli``: a multilingual NLI cross-encoder (entailment probability >= ``threshold``); lazy, optional download.
 - ``off``.
@@ -19,6 +22,45 @@ import re
 from dataclasses import dataclass
 
 from .text import fold, sentences, tokenize
+
+# Words that flip a sentence. Compared clause by clause: a "never" elsewhere in the passage proves nothing.
+_NEGATION = re.compile(r"\b(?:ne|n'|pas|jamais|sans|aucune?|inutile|interdite?s?|eviter|faux|not|never|no|without|avoid|"
+                       r"forbidden|unnecessary|cannot)(?![a-z])|n't\b")
+_ONLY = re.compile(r"\bn(?:e |')(?!.*\b(?:pas|jamais)\b).*?\bque\b")  # "ne ... que" means "only"
+_OPPOSITES = [[set(side.split()) for side in line.split("|")] for line in (
+    "rouge rouges red | bleu bleue bleus blue | vert verte verts green | jaune jaunes yellow | noir noire black",
+    "horaire clockwise | antihoraire counterclockwise anticlockwise", "on | off", "gauche left | droite right",
+    "maximale maximal maximum | minimale minimal minimum", "superieur superieure above | inferieur inferieure below",
+    "augmenter augmente increase | diminuer diminue reduire decrease reduce", "ouvrir ouvert open | fermer ferme close closed",
+    "activer active enable enabled | desactiver desactive disable disabled", "avant front | arriere rear")]
+_CLAUSE = re.compile(r"(?<!\d)[,.]|[,.](?!\d)|[!?;:|\n]")
+
+
+def contradiction(claim: str, passage: str, min_overlap: float = 0.5) -> str:
+    """Reason why a clause of the claim contradicts the closest clause of the passage ("" if none does)."""
+    clauses = [(c, set(tokenize(c))) for c in _CLAUSE.split(passage) if c.strip()]
+    for part in _CLAUSE.split(claim):
+        toks = set(tokenize(part))
+        scores = [len(toks & t) for _, t in clauses]
+        if not toks or not scores or max(scores) < min_overlap * len(toks):
+            continue  # no comparable clause: word overlap decides
+        closest = [fold(c) for (c, _), n in zip(clauses, scores) if n == max(scores)]
+        if all(_negated(part) != _negated(c) for c in closest):
+            return "negation differs from the passage"
+        words = set(re.findall(r"[a-z]+", fold(part)))
+        for group in _OPPOSITES:
+            said = [side for side in group if side & words]
+            for c in closest:
+                source = [side for side in group if side & set(re.findall(r"[a-z]+", c))]
+                if said and source and not any(side in source for side in said):
+                    return f"'{min(said[0] & words)}' contradicts the passage"
+    return ""
+
+
+def _negated(clause: str) -> bool:
+    text = fold(clause).replace("’", "'")
+    return bool(_NEGATION.search(text)) and not _ONLY.search(text)
+
 
 _TOKEN = re.compile(r"[a-z0-9]+(?:[.,_/-][a-z0-9]+)*")
 
@@ -41,13 +83,20 @@ def split_claims(answer: str, verified_quotes: list[str] | None = None) -> list[
 
     Spans copied verbatim from an already-verified citation quote are removed first (they are proven), so only the
     model's own words are checked; leftovers without any content word or number (connectors) are dropped.
+    A quote under a negation ("Never" + quote) proves nothing: the whole sentence is then kept as a claim.
     """
     text = answer
-    for q in sorted(verified_quotes or [], key=len, reverse=True):
-        q = q.strip()
-        if q and q in text:
-            text = text.replace(q, "\n")
-    claims = [c for c in sentences(text) if tokenize(c) or numbers(c)]
+    quotes = sorted({q.strip() for q in verified_quotes or [] if q.strip()}, key=len, reverse=True)
+    for i, q in enumerate(quotes):
+        text = text.replace(q, f"\0{i}\0" + (q[-1] if q[-1] in ".!?" else ""))
+    claims = []
+    for part in re.split(r"(?<=[.!?])\s+|\n+", text):
+        own = re.sub(r"\0\d+\0[.!?]?", "\n", part)
+        if own != part and _negated(own):
+            claims.append(re.sub(r"\0(\d+)\0[.!?]?", lambda m: quotes[int(m[1])], part).strip())
+        else:
+            short = [c.strip() for c in own.split("\n") if len(c.strip()) <= 15 and numbers(c)]  # "Soit 90 euros."
+            claims += [c for c in sentences(own) if tokenize(c) or numbers(c)] + short
     if not verified_quotes and not claims and answer.strip():
         claims = [answer.strip()]
     return claims
@@ -83,8 +132,9 @@ class LexicalChecker:
             clean = [s for s in scored if not s[2]]  # passages containing every number of the claim
             if clean:
                 ov, i, _ = max(clean, key=lambda s: s[0])
-                ok = ov >= self.min_overlap
-                out.append(ClaimCheck(c, ok, i, ov, "" if ok else f"word overlap {ov:.2f} < {self.min_overlap}"))
+                reason = (f"word overlap {ov:.2f} < {self.min_overlap}" if ov < self.min_overlap
+                          else contradiction(c, passages[i - 1], self.min_overlap))
+                out.append(ClaimCheck(c, not reason, i, ov, reason))
             elif scored:
                 ov, i, missing = max(scored, key=lambda s: s[0])
                 out.append(ClaimCheck(c, False, i, ov, "number(s) not in any passage: " + ", ".join(sorted(missing))))

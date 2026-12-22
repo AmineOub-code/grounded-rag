@@ -38,6 +38,48 @@ def test_split_claims_skips_verified_quotes():
     assert split_claims("Oui.") == ["Oui."]
 
 
+RESET = ("Arrêt d'urgence\nPour réarmer, tourner le bouton dans le sens horaire, vérifier que la zone est dégagée, puis "
+         "appuyer sur le bouton bleu RESET pendant 2 secondes. Le robot ne redémarre jamais seul après un arrêt "
+         "d'urgence : une mission doit être relancée depuis le superviseur.")
+
+
+@pytest.mark.parametrize("claim", [
+    "Ne jamais appuyer sur le bouton bleu RESET pendant 2 secondes.",  # "ne ... jamais" is elsewhere in the passage
+    "Il est inutile de vérifier que la zone est dégagée avant d'appuyer sur le bouton bleu RESET.",
+    "Tourner le bouton d'arrêt d'urgence dans le sens antihoraire.",
+    "Appuyer sur le bouton rouge RESET pendant 2 secondes.",
+    "Le robot redémarre seul après un arrêt d'urgence.",
+])
+def test_lexical_checker_rejects_contradictions(claim):
+    assert not LexicalChecker(0.5).check([claim], [RESET])[0].supported
+
+
+@pytest.mark.parametrize("claim", [
+    "Tournez le bouton dans le sens horaire, puis appuyez 2 secondes sur le bouton bleu RESET.",
+    "Après un arrêt d'urgence, le robot ne redémarre pas seul.",
+    "Il faut relancer une mission depuis le superviseur après un arrêt d'urgence.",
+])
+def test_lexical_checker_keeps_faithful_paraphrases(claim):
+    check = LexicalChecker(0.5).check([claim], [RESET])[0]
+    assert check.supported, check.reason
+
+
+def test_only_is_not_a_negation():
+    passage = "Les champs ne doivent être modifiés que par une personne habilitée."
+    assert LexicalChecker(0.5).check(["Une personne habilitée doit modifier les champs."], [passage])[0].supported
+
+
+def test_negated_quote_and_short_number_are_still_checked():
+    quote = "appuyer sur le bouton bleu RESET pendant 2 secondes"
+    assert split_claims(f"Ne jamais {quote}.", [quote]) == [f"Ne jamais {quote}"]
+    assert split_claims("La batterie de 48 V se recharge. Soit 90 euros.",
+                        ["La batterie de 48 V se recharge."]) == ["Soit 90 euros."]
+    ans = generate("Comment réarmer ?", [Hit(Chunk("a", "doc.md", "Arrêt", RESET), 1, 1, 0)],
+                   Scripted(*[answer_json(True, f"Ne jamais {quote}.", [(1, quote)])] * 2),
+                   faithfulness=LexicalChecker())
+    assert ans.status == "unverified"
+
+
 class Scripted:
     name = "scripted"
 
