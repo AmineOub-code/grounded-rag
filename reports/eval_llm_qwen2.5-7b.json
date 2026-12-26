@@ -1,0 +1,396 @@
+{
+  "retrieval": {
+    "dense": {
+      "all": {
+        "n": 30,
+        "recall@1": 0.8666666666666667,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.9166666666666666,
+        "ndcg@5": 0.937697658452382
+      },
+      "by_type": {
+        "anglais": {
+          "n": 3,
+          "recall@1": 0.6666666666666666,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.7777777777777778,
+          "ndcg@5": 0.8333333333333334
+        },
+        "factuel": {
+          "n": 17,
+          "recall@1": 0.9411764705882353,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.9607843137254901,
+          "ndcg@5": 0.9705882352941176
+        },
+        "identifiant": {
+          "n": 5,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        "paraphrase": {
+          "n": 5,
+          "recall@1": 0.6,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.7666666666666667,
+          "ndcg@5": 0.8261859507142916
+        }
+      }
+    }
+  },
+  "answers": {
+    "qwen2.5:7b-instruct": {
+      "answer_accuracy": 0.9,
+      "false_refusal_rate": 0.06666666666666667,
+      "grounded_but_wrong_rate": 0.03333333333333333,
+      "correct_refusal_rate": 1.0,
+      "overall_accuracy": 0.925,
+      "latency_ms_median": 21904.719364000015,
+      "details": [
+        {
+          "id": "q01",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "50 ms",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Arrêt d'urgence"
+          ]
+        },
+        {
+          "id": "q02",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Tourner le bouton d'arrêt d'urgence dans le sens horaire, vérifier que la zone est dégagée, puis appuyer sur le bouton bleu RESET pendant 2 secondes.",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Arrêt d'urgence"
+          ]
+        },
+        {
+          "id": "q03",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Le champ de protection arrête le robot jusqu'à 0,6 m.",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Zones de protection du scanner laser"
+          ]
+        },
+        {
+          "id": "q04",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "0,8 m/s",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Vitesse et charge"
+          ]
+        },
+        {
+          "id": "q05",
+          "type": "paraphrase",
+          "status": "grounded",
+          "answer": "200 kg",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Vitesse et charge"
+          ]
+        },
+        {
+          "id": "q06",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Arrêt d'urgence enclenché, interrupteur principal sur OFF, cadenas personnel posé sur l'interrupteur.",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Équipements de protection"
+          ]
+        },
+        {
+          "id": "q07",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Smac Planner 2D",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Architecture logicielle"
+          ]
+        },
+        {
+          "id": "q08",
+          "type": "factuel",
+          "status": "refused",
+          "answer": "Not in the documentation.",
+          "citations": []
+        },
+        {
+          "id": "q09",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "0.45",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Paramètres principaux"
+          ]
+        },
+        {
+          "id": "q10",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "/opt/amr/maps",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Cartographie"
+          ]
+        },
+        {
+          "id": "q11",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "E-214 signifie perte de localisation.",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes"
+          ]
+        },
+        {
+          "id": "q12",
+          "type": "paraphrase",
+          "status": "grounded",
+          "answer": "Placer le robot près d'un repère réfléchissant connu et envoyer la commande « relocaliser » depuis le superviseur, ou donner une pose initiale avec l'outil 2D P",
+          "citations": [
+            "02_navigation.md > AMR-200 – Navigation et localisation > Perte de localisation"
+          ]
+        },
+        {
+          "id": "q13",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "La batterie lithium-fer-phosphate (LiFePO4) de 48 V et 105 Ah, soit environ 5 kWh.",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Caractéristiques"
+          ]
+        },
+        {
+          "id": "q14",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "45 minutes",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Recharge automatique"
+          ]
+        },
+        {
+          "id": "q15",
+          "type": "paraphrase",
+          "status": "grounded",
+          "answer": "Le robot part se recharger tout seul lorsque l'état de charge descend sous 25 %.",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Recharge automatique"
+          ]
+        },
+        {
+          "id": "q16",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Entre 0 °C et 45 °C.",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Stockage et températures"
+          ]
+        },
+        {
+          "id": "q17",
+          "type": "paraphrase",
+          "status": "grounded",
+          "answer": "Remplacer la batterie lorsque la capacité mesurée par le BMS passe sous 70 % de la capacité nominale.",
+          "citations": [
+            "03_batterie.md > AMR-200 – Batterie et recharge > Durée de vie"
+          ]
+        },
+        {
+          "id": "q18",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "Si l'épaisseur restante est inférieure à 3 mm.",
+          "citations": [
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Maintenance mensuelle"
+          ]
+        },
+        {
+          "id": "q19",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "25 N·m",
+          "citations": [
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Maintenance mensuelle"
+          ]
+        },
+        {
+          "id": "q20",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "0,9 m",
+          "citations": [
+            "04_maintenance.md > AMR-200 – Plan de maintenance > Maintenance annuelle"
+          ]
+        },
+        {
+          "id": "q21",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "AMR-CB-12",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes"
+          ]
+        },
+        {
+          "id": "q22",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "Évacuer le robot de la zone, ne pas le recharger, appeler le support.",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Liste des codes"
+          ]
+        },
+        {
+          "id": "q23",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "W indique un avertissement, le robot continue.",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Lire un code"
+          ]
+        },
+        {
+          "id": "q24",
+          "type": "identifiant",
+          "status": "grounded",
+          "answer": "La commande amr-logs --last 2h génère l'archive des journaux.",
+          "citations": [
+            "05_codes_erreur.md > AMR-200 – Codes d'erreur > Escalade"
+          ]
+        },
+        {
+          "id": "q25",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "12 heures",
+          "citations": [
+            "06_api_flotte.md > AMR-200 – API du superviseur de flotte > Authentification"
+          ]
+        },
+        {
+          "id": "q26",
+          "type": "paraphrase",
+          "status": "grounded",
+          "answer": "Enregistrer un webhook avec POST /api/v1/webhooks.",
+          "citations": [
+            "06_api_flotte.md > AMR-200 – API du superviseur de flotte > Suivre une mission"
+          ]
+        },
+        {
+          "id": "q27",
+          "type": "factuel",
+          "status": "grounded",
+          "answer": "50 robots",
+          "citations": [
+            "06_api_flotte.md > AMR-200 – API du superviseur de flotte > Limites"
+          ]
+        },
+        {
+          "id": "q28",
+          "type": "anglais",
+          "status": "grounded",
+          "answer": "The maximum payload is 200 kg, with the center of gravity less than 40 cm above the platform.",
+          "citations": [
+            "01_securite.md > AMR-200 – Consignes de sécurité > Vitesse et charge"
+          ]
+        },
+        {
+          "id": "q29",
+          "type": "anglais",
+          "status": "refused",
+          "answer": "Not in the documentation.",
+          "citations": []
+        },
+        {
+          "id": "q30",
+          "type": "anglais",
+          "status": "grounded",
+          "answer": "429",
+          "citations": [
+            "06_api_flotte.md > AMR-200 – API du superviseur de flotte > Limites"
+          ]
+        },
+        {
+          "id": "u01",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "Not in the documentation.",
+          "citations": []
+        },
+        {
+          "id": "u02",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "Not in the documentation.",
+          "citations": []
+        },
+        {
+          "id": "u03",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "Not in the documentation.",
+          "citations": []
+        },
+        {
+          "id": "u04",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "Not in the documentation.",
+          "citations": []
+        },
+        {
+          "id": "u05",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "Not in the documentation.",
+          "citations": []
+        },
+        {
+          "id": "u06",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "Not in the documentation.",
+          "citations": []
+        },
+        {
+          "id": "u07",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "Not in the documentation.",
+          "citations": []
+        },
+        {
+          "id": "u08",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "Not in the documentation.",
+          "citations": []
+        },
+        {
+          "id": "u09",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "Not in the documentation.",
+          "citations": []
+        },
+        {
+          "id": "u10",
+          "type": "hors corpus",
+          "status": "refused",
+          "answer": "Not in the documentation.",
+          "citations": []
+        }
+      ]
+    }
+  }
+}
