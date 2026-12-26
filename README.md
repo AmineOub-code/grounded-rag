@@ -4,6 +4,14 @@
 
 > 🇫🇷 *Assistant de questions-réponses sur de la documentation technique (manuels, procédures, codes d'erreur), 100 % local. Chaque réponse cite le document, la section et l'extrait exact qui la justifient. Si l'information n'est pas dans la documentation, le système refuse de répondre au lieu d'inventer. Tout est mesuré.*
 
+| 40 questions on a fictional robot manual | Correct, out of 30 | Wrong | Refused although the answer exists | Correct refusals, out of 10 | Median time |
+|---|---|---|---|---|---|
+| **qwen2.5 7B**, citations checked | **27** | 1 | 2 | **10** | 22 s |
+| qwen2.5 3B, citations checked | 19 | 0 | 11 | 10 | 19 s |
+| No LLM, sentences copied from the manual | 20 | 1 | 9 | 9 | 2 ms |
+
+Open models run by Ollama on a GitHub machine without a GPU ([run](https://github.com/AmineOub-code/grounded-rag/actions/runs/51871934994), 26 December 2026). Small set, written by the author: read it as an order of magnitude. [What failed, and why](#with-a-real-llm).
+
 In industry, a wrong answer from a documentation assistant is worse than no answer: a technician who reads "brake distance < 2 m" instead of "< 0.9 m" makes a bad decision. This project treats RAG as an engineering problem:
 
 1. **Chunk** with the document's structure: heading-aware sections, sliding windows or parent-child chunks; YAML front matter becomes metadata you can **filter** on.
@@ -121,7 +129,18 @@ Median latency of the offline pipeline: about 2 ms per question on CPU (retrieva
   - *"Quel poids maximum peut-on poser sur le plateau ?"*: the manual says "charge utile", not "poids". Retrieval finds the right passage, but the extractive generator refuses. A dense model and an LLM are needed for paraphrases.
   - English questions over French documents are found by retrieval but not answered by the extractive generator: cross-lingual answering is a job for the LLM.
 
-The extractive generator cannot hallucinate (it only copies sentences), which makes it a strict lower bound and a deterministic engine for CI. The LLM configuration is meant to fix the paraphrase and cross-lingual failures. Its numbers are not reported here because they have not been measured yet: run `grounded-rag -c configs/mistral.yaml eval --ragas --out reports/eval_mistral.md` to get them.
+The extractive generator cannot hallucinate (it only copies sentences), which makes it a strict lower bound and a deterministic engine for CI. The LLM is there to fix paraphrases and most cross-language questions: see the measurements below. The Mistral configuration has not been measured.
+
+### With a real LLM
+
+Same retrieval, same 40 questions, only the generator changes. Reports: [7B](reports/eval_llm_qwen2.5-7b.md), [3B](reports/eval_llm_qwen2.5-3b.md). Reproduce with `grounded-rag -c configs/eval-llm.yaml eval`, or with the `eval-llm` workflow.
+
+- **The 7B model answers paraphrases that copied sentences miss**: "Quel poids maximum" finds "charge utile", and one of the two missed payload and battery questions in English is answered.
+- **It refuses the motor warranty question**, which the extractive generator answers with the battery warranty.
+- **Its one "wrong" answer is a scoring artefact.** Before working under the cover, it lists the right three steps (emergency stop, main switch off, padlock) without the word "consignation" that the scorer expects. I kept the automatic score.
+- **Its two refusals are real misses**: the mapping tool, and the battery life asked in English.
+- **The 3B model is not better than no LLM.** It refuses 11 answerable questions. For 2 of them (relocalisation, braking distance) its answer was right but did not pass the checks.
+- **22 s per question is too slow for a technician.** A GPU or an API is needed, and has not been measured here.
 
 ### End-to-end metrics (RAGAS-style) and ablation
 
@@ -142,17 +161,17 @@ Ablation on the same 40 questions (`reports/ablation_offline.md`, `grounded-rag 
 | Hybrid + MMR (λ = 0.7) | 80 % | 90 % | 0.850 | 85 % | 67 % | 90 % |
 | Sliding windows (no structure) | 83 % | 100 % | 0.907 | 89 % | **17 %** | 90 % |
 | Parent-child chunks | 77 % | 97 % | 0.850 | 85 % | 67 % | 90 % |
-| e5-small dense / hybrid, + cross-encoder reranker | non mesuré ici (modèle non téléchargeable dans cet environnement) | | | | | |
-| Query rewriting, multi-query, HyDE, Mistral generation | non mesuré ici (clé MISTRAL_API_KEY absente ou API injoignable) | | | | | |
+| e5-small dense / hybrid, + cross-encoder reranker | not measured here (needs a model download) | | | | | |
+| Query rewriting, multi-query, HyDE, Mistral generation | not measured here (needs an API key) | | | | | |
 
 What it shows:
 - **Weighted fusion beats RRF here** (MRR 0.888 vs 0.842): RRF gives BM25's weaker ranking the same vote as the better dense ranking, a weighted sum lets the stronger signal dominate. Neither beats dense alone on this small corpus.
 - **Structure matters for answers more than for retrieval.** 220-word sliding windows still *find* the right area (they span several sections), but the extractive answers collapse from 67 % to 17 %: without headings in the chunk, the sentence that answers loses the context that makes it match the question.
 - **Faithfulness is 100 % by construction** for the extractive generator (it copies sentences); the metric exists for LLM generators, where it is the one to watch.
 - **Answer relevancy is a proxy** here (cosine in the offline n-gram space), useful to compare configurations, not as an absolute score; `--judge` replaces it with an LLM grade.
-- Rows that need a model download or an API key are marked "non mesuré ici" rather than estimated. The CI job `models` measures the e5 / reranker rows on GitHub, where Hugging Face is reachable.
+- Rows that need a model download or an API key are marked "not measured here" rather than estimated. The CI job `models` measures the e5 / reranker rows on GitHub, where Hugging Face is reachable.
 
-## What matters in a RAG (ce qu'il faut savoir sur un RAG)
+## What matters in a RAG
 
 | Stage | Technique | When it helps | Cost / risk | Here |
 |---|---|---|---|---|
@@ -248,13 +267,13 @@ tests/             unit tests with fakes (no network), regression guard, mocked 
 
 ## Roadmap
 
-- Publish the measured rows that need models or an API key (e5, reranker, Mistral generation, rewriting, HyDE).
+- Publish the measured rows that need models or an API key (e5, reranker, Mistral generation, rewriting, HyDE), and response time on a GPU.
 - Check with the LLM judge that the answer addresses the question (the warranty case above).
 - Bigger evaluation set, with a held-out split for choosing thresholds and fusion weights.
 
 ## Author
 
-**Amine Oubraim**, engineer from Arts et Métiers with a Master's in Advanced Systems and Robotics (Sorbonne Université). I build AI that has to work outside the notebook: a local voice → LLM → JSON pipeline for an autonomous vehicle at Expleo, model predictive control, and reinforcement learning.
+**Amine Oubraim**, engineer from Arts et Métiers with a Master's in Advanced Systems and Robotics (Sorbonne Université). I build AI that has to work outside the notebook: a local voice command prototype with an LLM for an autonomous vehicle at Expleo, model predictive control, and reinforcement learning.
 [LinkedIn](https://www.linkedin.com/in/amine-o-11769a202/) · [Portfolio](https://ao-qbykf8letw.vercel.app/)
 
-MIT License.
+The code is developed with AI assistants. MIT License.
