@@ -1,0 +1,14 @@
+# Default offline retrieval + a local open model served by Ollama: only the generator changes.
+#   ollama pull qwen2.5:7b-instruct
+#   grounded-rag -c configs/eval-llm.yaml eval --out reports/eval_llm_qwen2.5-7b.md
+corpus: data/demo_corpus
+retrieval:
+  mode: dense
+  top_k: 5
+llm:
+  kind: openai
+  base_url: http://localhost:11434/v1
+  model: qwen2.5:7b-instruct
+  temperature: 0.0
+  timeout: 900
+  max_tokens: 600
